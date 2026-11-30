@@ -1101,7 +1101,11 @@
     "inclusive": {
       "tag": "Governance",
       "title": "Inclusive environment",
-      "subtitle": "Accessibility and support for all participants in university life."
+      "subtitle": "Accessibility and support for all participants in university life.",
+      "tabs": {
+        "about": "About the centre",
+        "news": "News"
+      }
     },
     "anticorruption": {
       "tag": "Transparency",

@@ -31,6 +31,8 @@ useHead({
       </div>
     </div>
 
+    <SharedSectionTabs :tabs="INCLUSIVE_TABS" />
+
     <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <SharedStaticPageBody slug="inclusive-support" class="mb-12" />
 

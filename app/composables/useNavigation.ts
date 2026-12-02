@@ -128,6 +128,7 @@ export function useNavigation(): { items: NavItem[] } {
           titleKey: 'nav.admissions.howTo',
           links: [
             { path: ADMISSIONS_LEGACY_URL, key: 'nav.links.admissionCommittee', external: true },
+            { path: '/admissions/winter-admission', key: 'nav.links.winterAdmission' },
             { path: ADMISSION_RULES_2026_URL, key: 'nav.links.rules', external: true },
             { path: ADMISSIONS_LEGACY_URL, key: 'nav.links.admissionResults', external: true },
             { path: '/admissions/archive/2025', key: 'nav.links.admissionArchive' },
@@ -135,7 +136,6 @@ export function useNavigation(): { items: NavItem[] } {
             { path: ADMISSIONS_LEGACY_URL, key: 'nav.links.creative', external: true },
             { path: ADMISSIONS_LEGACY_URL, key: 'nav.links.budget', external: true },
             { path: ADMISSIONS_LEGACY_URL, key: 'nav.links.exams', external: true },
-            { path: '/admissions/winter-admission', key: 'nav.links.winterAdmission' },
           ],
         },
         {

@@ -262,6 +262,18 @@ const segments = computed(() => {
   min-height: 1.5rem;
 }
 
+/*
+ * A table that holds embeds has to be a real table with fixed columns. As a scrolling block it
+ * shrink-wraps its cells, and an iframe has no width of its own — slides and videos fell to
+ * 300×169 unless a wide picture happened to sit in the same table.
+ */
+@media (min-width: 641px) {
+  .news-article-md table:has(iframe) {
+    display: table;
+    table-layout: fixed;
+  }
+}
+
 /* Videos and slides inside a migrated table stack instead of shrinking to 300px on a phone. */
 @media (max-width: 640px) {
   .news-article-md td:has(iframe) {

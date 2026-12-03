@@ -1565,44 +1565,8 @@
       "title": "Admissions committee",
       "subtitle": "The committee manages applications, advises applicants, and coordinates competitive admission to bachelor’s, master’s, and doctoral programmes at H. S. Skovoroda KhNPU.",
       "intro": "The admissions committee coordinates the admissions cycle, explains requirements under the official Rules of Admission, receives applications (including remotely where applicable), supports the national EDEBO workflow, and publishes updates on rankings and enrolment. Use the contacts below for individual consultations.",
-      "contactsTitle": "Contacts",
-      "contacts": {
-        "email": "Email",
-        "phone": "Phone",
-        "hours": "Office hours"
-      },
-      "contactsEmailValue": "priimalna{'@'}hnpu.edu.ua",
-      "contactsPhoneValue": "+38 050 657 80 73",
-      "contactsHoursValue": "Mon–Fri 9:00–16:00 (lunch break 12:00–13:00); closed on weekends.",
-      "rosterTitle": "Committee officers",
-      "roles": {
-        "secretary": {
-          "name": "Natalia Nesterenko",
-          "role": "Responsible secretary of the admissions committee",
-          "phone": "+38 050 657 80 73"
-        },
-        "deputy1": {
-          "name": "Oksana Shtonda",
-          "role": "Deputy secretary (general admissions and temporarily occupied territories)",
-          "phone": "+38 099 797 71 88 (WhatsApp)"
-        },
-        "deputy2": {
-          "name": "Olha Melnykova",
-          "role": "Deputy secretary (admission with vouchers)",
-          "phone": "+38 066 793 56 40"
-        },
-        "prepCoordinator": {
-          "name": "Svitlana Martsyn",
-          "role": "Preparatory department coordinator (winter intake, “zero course”)",
-          "phone": "+38 099 956 33 28"
-        }
-      },
       "documentsTitle": "Useful documents and links",
       "doc4": "Ukrainian legislation on the admissions campaign (Ministry of Education and Science)",
-      "ctaTitle": "Next steps",
-      "ctaText": "Detailed timelines, competition offers, and application filing are published in the Rules of Admission and in the national applicant e-cabinet.",
-      "ctaPrimary": "Admission rules 2026",
-      "ctaSecondary": "EDEBO — submit an application",
       "externalTitle": "External resources",
       "requiredTitle": "Mandatory information of the admission campaign",
       "requiredIntro": "The documents and pages a higher education institution is required to publish under the Admission Conditions and the risk criteria.",
@@ -1613,7 +1577,48 @@
       "required5": "Applicant ranking lists",
       "required6": "Decisions on enrolment recommendations",
       "required7": "Lists of enrolled students (enrolment orders)",
-      "required8": "Tuition fees"
+      "required8": "Tuition fees",
+      "tabs": {
+        "campaign": "Admissions 2027",
+        "archive": "Archive of admission campaigns",
+        "education-center": "“Donbas-Ukraine” and “Crimea-Ukraine” education centre",
+        "voucher": "Admission with a voucher",
+        "foreign": "Admission of international applicants",
+        "documentation": "Admissions committee documents",
+        "announcements": "Announcements",
+        "edebo": "Applicant’s e-cabinet (EDEBO)"
+      },
+      "contactsTitle": "Contacts",
+      "addressTitle": "Address and contacts",
+      "address": "29 Alchevskykh Street, room 120,\nKharkiv, 61002",
+      "email": "priimalna{'@'}hnpu.edu.ua",
+      "phoneLabel": "Phone:",
+      "phone": "+38 050 657 80 73",
+      "secretaryRole": "Executive secretary of the admissions committee",
+      "secretaryName": "Nesterenko Natalia Petrivna",
+      "consultTitle": "Admission consultations",
+      "deputiesTitle": "Deputy executive secretaries of the admissions committee:",
+      "deputies": {
+        "tot": {
+          "name": "Miroshnichenko Svitlana Valentynivna",
+          "role": "consultations for applicants from temporarily occupied territories",
+          "phone": "+38 095 109 56 22 (WhatsApp)"
+        },
+        "voucher": {
+          "name": "Melnykova Olha Volodymyrivna",
+          "role": "consultant on admission with vouchers",
+          "phone": "+38 066 793 56 40"
+        },
+        "prep": {
+          "name": "Martsyn Svitlana Oleksandrivna",
+          "role": "Preparatory department coordinator (winter admission, “zero year”)",
+          "phone": "+38 099 956 33 28"
+        }
+      },
+      "hoursTitle": "Working hours",
+      "hours": "Monday–Friday: 8.00–17.00 (break: 12.00–13.00);\nSaturday, Sunday: closed",
+      "campaignTitle": "ADMISSION CAMPAIGN 2027",
+      "rulesTitle": "Rules of Admission to H. S. Skovoroda KhNPU in 2027"
     },
     "specialties": {
       "tag": "Admissions",
@@ -1938,7 +1943,7 @@
       "benefit3Title": "Psychological and transition support",
       "benefit3Text": "Student veterans' development centre and psychological service provide individual follow-up during studies.",
       "contactTitle": "Education centre contact",
-      "contactText": "Head: Oksana Hryhorivna Shtonda. Address: 29 Alchevskykh St., room 120 (Yaroslav the Wise metro). Hours: Mon–Fri 9:00–16:00 (lunch 12:00–13:00); during admissions also Sat–Sun 9:00–13:00.",
+      "contactText": "Head: Oksana Hryhorivna Shtonda. Address: 29 Alchevskykh St., room 120 (Yaroslav the Wise metro). Hours: Mon–Fri 8:00–17:00 (lunch 12:00–13:00); during admissions also Sat–Sun 9:00–13:00.",
       "contactPhone": "+38 (050) 657‑80‑73, +38 (099) 797‑71‑88 (WhatsApp)",
       "contactEmail": "stonda.oksana{'@'}hnpu.edu.ua, priimalna{'@'}hnpu.edu.ua"
     },
@@ -4047,12 +4052,12 @@
       "winterCoordinatorName": "Martsyn Svitlana Oleksandrivna",
       "winterCoordinatorPhoneCaption": "Mobile",
       "winterCoordinatorPhoneNumber": "+38 (099) 956 33 28",
-      "winterHours": "Admission office weekday hours listed on authoritative notices: Monday–Friday, 09:00–16:00 with a lunch break 12:00–13:00. Confirm before travelling during peak campaign periods.",
+      "winterHours": "Admission office weekday hours listed on authoritative notices: Monday–Friday, 08:00–17:00 with a lunch break 12:00–13:00. Confirm before travelling during peak campaign periods.",
       "consultTitle": "School-leaver consultation centre",
       "consultAddressLabel": "Visiting address",
       "consultAddress": "Kharkiv, Valentynivska St. (historic Blücher street), building B, office 402, 61168",
       "consultHoursCaption": "Office hours",
-      "consultHours": "Typically Monday–Friday, 09:00–16:00 (consult the voicemail or email if public holidays shift the schedule).",
+      "consultHours": "Typically Monday–Friday, 08:00–17:00 (consult the voicemail or email if public holidays shift the schedule).",
       "consultHeadCaption": "Head of the consultation centre",
       "consultHeadName": "Stasevsky Yuriy Stanislavovich — senior inspector",
       "consultEmailCaption": "E-mail",

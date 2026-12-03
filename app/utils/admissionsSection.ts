@@ -28,14 +28,21 @@ export interface AdmissionsManifest {
 
 const section = manifest as AdmissionsManifest
 
-/** Сторінка-корінь розділу: її текст показує /admissions/committee. */
+/** Сторінка-корінь розділу: її текст показує /admissions/archive/2026. */
 export const ADMISSIONS_ROOT_SLUG = section.root
 
-/** Сторінки поточної кампанії, без кореневої. */
+/** Сторінки кампанії 2026 року, без кореневої. */
 export const ADMISSIONS_CAMPAIGN: AdmissionsPage[] =
   section.campaign.filter(page => page.slug !== section.root)
 
-export const ADMISSIONS_ARCHIVES: AdmissionsArchive[] = section.archives
+/**
+ * Архіви від найновішого. 2026 рік у маніфесті ще лежить як `campaign` (так його видав
+ * переносний скрипт), а в архів переїхав 03.12.2026, коли почалася кампанія 2027.
+ */
+export const ADMISSIONS_ARCHIVES: AdmissionsArchive[] = [
+  { year: '2026', pages: ADMISSIONS_CAMPAIGN },
+  ...section.archives,
+]
 
 export function findAdmissionsPage(slug: string): AdmissionsPage | undefined {
   if (slug === section.root) return section.campaign.find(page => page.slug === slug)
@@ -43,7 +50,14 @@ export function findAdmissionsPage(slug: string): AdmissionsPage | undefined {
     .find(page => page.slug === slug)
 }
 
+/** Документація комісії й нормативна документація — не про один рік, плашки архіву не мають. */
+const STANDING_PAGES = [
+  'pk-dokumentaciya-pryymalnoyi-komisiyi',
+  'pk-normatyvna-dokumentaciya-licenziya-sertyfikaty-0',
+]
+
 /** Архів, до якого належить сторінка — щоб показати «назад до кампанії 2023 року». */
 export function admissionsArchiveOf(slug: string): AdmissionsArchive | undefined {
-  return section.archives.find(archive => archive.pages.some(page => page.slug === slug))
+  if (STANDING_PAGES.includes(slug)) return undefined
+  return ADMISSIONS_ARCHIVES.find(archive => archive.pages.some(page => page.slug === slug))
 }

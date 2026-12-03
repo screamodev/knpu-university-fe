@@ -119,6 +119,7 @@ export function useNavigation(): { items: NavItem[] } {
       // (/admissions/*) нікуди не зникли, просто на них більше не веде меню: клієнт просив
       // саме приховати пункти «Освітні рівні», «Підготовка», пільги й стипендії та плашку
       // «Прийом 2026», а не видаляти сторінки.
+      // З 03.12 «Приймальна комісія» веде на нову сторінку /admissions/committee (кампанія 2027).
       labelKey: 'nav.labels.admissions',
       path: ADMISSIONS_LEGACY_URL,
       external: true,
@@ -127,7 +128,7 @@ export function useNavigation(): { items: NavItem[] } {
         {
           titleKey: 'nav.admissions.howTo',
           links: [
-            { path: ADMISSIONS_LEGACY_URL, key: 'nav.links.admissionCommittee', external: true },
+            { path: '/admissions/committee', key: 'nav.links.admissionCommittee' },
             { path: '/admissions/winter-admission', key: 'nav.links.winterAdmission' },
             { path: ADMISSION_RULES_2026_URL, key: 'nav.links.rules', external: true },
             { path: ADMISSIONS_LEGACY_URL, key: 'nav.links.admissionResults', external: true },

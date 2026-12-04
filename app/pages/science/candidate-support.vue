@@ -36,6 +36,10 @@ const CANDIDATE_LAWS = [
   },
 ] as const
 
+/** «Перелік і зразки документів» for the кандидат наук track, kept by the academic secretary's office. */
+const CANDIDATE_DOCS_URL
+  = 'https://docs.google.com/document/d/1GdUvAxInEjUYaKVweObDxJzfSqevENOtX3MTx170RZA/edit?tab=t.0'
+
 /** Видео and link on the qualified electronic signature, kept from the legacy page. */
 const SIGNATURE_VIDEOS = [
   { key: 'video2', embed: 'https://www.youtube.com/embed/09NuX02a2wE' },
@@ -135,6 +139,15 @@ const contacts = computed<CandidateContact[]>(() =>
           <p class="text-body text-text-muted max-w-3xl">
             {{ t('science.candidateSupport.candidateIntro') }}
           </p>
+          <a
+            :href="CANDIDATE_DOCS_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-block text-body text-navy underline hover:text-gold"
+          >
+            {{ t('science.candidateSupport.candidateDocs') }}
+            <span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+          </a>
           <h3 class="font-playfair text-lg font-semibold text-navy mt-6 mb-3">
             {{ t('science.candidateSupport.lawsTitle') }}
           </h3>

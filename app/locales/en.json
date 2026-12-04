@@ -581,11 +581,6 @@
         }
       },
       "compositionTitle": "Council composition",
-      "composition": {
-        "total": "Council members",
-        "faculty": "Faculty representatives",
-        "students": "Student representatives"
-      },
       "facultiesRepresented": "The Council includes representatives of nine university faculties — History and Law; Natural Sciences, Special and Health-Preserving Education; Preschool Education; Foreign Philology; Arts; Primary Education; Social Sciences and Humanities; Physical Culture and Sport; Physics and Mathematics — as well as two academic institutes.",
       "decisionsTitle": "Decisions of the academic council",
       "fullCompositionLink": "Full membership of the academic council",
@@ -3453,7 +3448,8 @@
           "address": "29 Alchevskykh St., Kharkiv, 61002",
           "email": "directorcdo{'@'}hnpu.edu.ua"
         }
-      ]
+      ],
+      "candidateDocs": "List and templates of documents for the Candidate of Sciences degree"
     },
     "grants": {
       "tabs": {

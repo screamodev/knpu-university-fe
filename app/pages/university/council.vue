@@ -69,20 +69,6 @@ const FULL_COMPOSITION_URL
         <h2 class="font-playfair text-2xl font-bold text-navy mb-8">
           {{ t('university.council.compositionTitle') }}
         </h2>
-        <div class="flex flex-wrap gap-8 mb-8">
-          <div class="flex flex-col">
-            <span class="font-playfair text-3xl font-bold text-gold">42</span>
-            <span class="text-body-sm text-text-muted">{{ t('university.council.composition.total') }}</span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-playfair text-3xl font-bold text-gold">35</span>
-            <span class="text-body-sm text-text-muted">{{ t('university.council.composition.faculty') }}</span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-playfair text-3xl font-bold text-gold">4</span>
-            <span class="text-body-sm text-text-muted">{{ t('university.council.composition.students') }}</span>
-          </div>
-        </div>
         <p class="text-body text-text-muted max-w-3xl">
           {{ t('university.council.facultiesRepresented') }}
         </p>

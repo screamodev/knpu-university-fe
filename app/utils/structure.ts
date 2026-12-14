@@ -971,9 +971,15 @@ export const STRUCTURE_GROUPS: StructureGroup[] = [
       },
       { name: 'Служба військового обліку', nameEn: 'Military Registration Service' },
       {
-        name: 'Центр міжнародної освіти',
-        nameEn: 'International Education Center',
+        name: 'Центр по роботі з іноземними здобувачами освіти',
+        nameEn: 'Center for Work with International Students',
         path: '/university/structure/international-education',
+        children: [
+          {
+            name: 'Підготовче відділення для іноземних громадян та осіб без громадянства',
+            nameEn: 'Preparatory Department for Foreign Citizens and Stateless Persons',
+          },
+        ],
       },
       {
         name: 'Уповноважений підрозділ з питань запобігання та виявлення корупції',

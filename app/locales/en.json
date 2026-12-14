@@ -725,7 +725,7 @@
       "openUnit": "About this unit",
       "backToStructure": "University structure",
       "allUnits": "All institutes and faculties",
-      "asOf": "Reflects the university’s organisational chart as of 5 November 2026.",
+      "asOf": "Reflects the university’s organisational chart as of 11 December 2026.",
       "chartTitle": "Organisational chart",
       "administrativeTitle": "Administrative subdivisions and services",
       "administrativeNote": "Subdivisions are listed by type — centres, departments and services, other units. Those with a page on this site or a site of their own open by link.",
@@ -1324,7 +1324,7 @@
       "subtitle": "Monitoring of the University’s educational environment, research in the field of education and analytics for management decisions."
     },
     "internationalEducation": {
-      "title": "International Education Center",
+      "title": "Center for Work with International Students",
       "subtitle": "The Center coordinates the studies of international students — from the invitation for study to graduation documents.",
       "admissionCtaTitle": "Admission of international applicants",
       "admissionCtaText": "Invitation for study, required documents, admission procedure, deadlines and tuition fees.",
@@ -2146,7 +2146,7 @@
       "title": "Admission of International Applicants to Higher Education",
       "subtitle": "Admission terms for foreign citizens and stateless persons at H. S. Skovoroda KhNPU.",
       "applyCta": "Apply at apply.studyinukraine.gov.ua",
-      "centreCta": "International Education Center"
+      "centreCta": "Center for Work with International Students"
     },
     "winter": {
       "title": "Winter Admission",

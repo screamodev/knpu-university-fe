@@ -20,7 +20,7 @@ const POCHATKOVE =
 
 export const SCIENCE_UNITS: ScienceUnit[] = [
   { name: 'Навчально-методичний відділ забезпечення якості освіти', nameEn: 'Educational and Methodological Department for Quality Assurance in Education', path: '/education/quality' },
-  { name: 'Центр міжнародної освіти', nameEn: 'International Education Centre', path: '/university/structure/international-education' },
+  { name: 'Центр по роботі з іноземними здобувачами освіти', nameEn: 'Center for Work with International Students', path: '/university/structure/international-education' },
   { name: 'Центр цифровізації освіти', nameEn: 'Centre for Digital Education', path: '/education/digital-center' },
   { name: 'Культурно-мистецький центр', nameEn: 'Cultural and Arts Centre', url: 'https://old.hnpu.edu.ua/division/molodizhnyy-centr' },
   { name: 'Центр кар’єрного зростання', nameEn: 'Career Development Centre', path: '/student/career' },

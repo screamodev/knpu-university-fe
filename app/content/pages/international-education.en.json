@@ -1,8 +1,8 @@
 {
-  "title": "International Education Center",
+  "title": "Center for Work with International Students",
   "sections": [
     {
-      "html": "<p>The education of international students at H.S. Skovoroda Kharkiv National Pedagogical University is coordinated by the International Education Center and is conducted in both full-time (daytime) and part-time modes under accredited educational programs, based on documents of prior education. These documents must be certified in the country of their issuance by the method officially accepted in that country and legalized by the relevant foreign diplomatic institution of Ukraine, unless otherwise provided for by international treaties of Ukraine.</p>"
+      "html": "<p>The education of international students at H.S. Skovoroda Kharkiv National Pedagogical University is coordinated by the Center for Work with International Students and is conducted in both full-time (daytime) and part-time modes under accredited educational programs, based on documents of prior education. These documents must be certified in the country of their issuance by the method officially accepted in that country and legalized by the relevant foreign diplomatic institution of Ukraine, unless otherwise provided for by international treaties of Ukraine.</p>"
     },
     {
       "heading": "Priority areas of activity",
@@ -10,10 +10,10 @@
     },
     {
       "heading": "Team of the Center",
-      "html": "<div class=\"photo-grid\"><figure><img src=\"/assets/ba0f7b0b-2bad-4a0d-b809-02c388379d69\" alt=\"Oksana Kovalenko\" /><figcaption><strong>Oksana Kovalenko</strong><br>Director of the International Education Center</figcaption></figure><figure><img src=\"/assets/85b82542-cdb2-41c2-b929-9c3596453951\" alt=\"Hanna Kasianova\" /><figcaption><strong>Hanna Kasianova</strong><br>Senior Inspector of the International Education Center</figcaption></figure></div>"
+      "html": "<div class=\"photo-grid\"><figure><img src=\"/assets/ba0f7b0b-2bad-4a0d-b809-02c388379d69\" alt=\"Oksana Kovalenko\" /><figcaption><strong>Oksana Kovalenko</strong><br>Director of the Center for Work with International Students</figcaption></figure><figure><img src=\"/assets/85b82542-cdb2-41c2-b929-9c3596453951\" alt=\"Hanna Kasianova\" /><figcaption><strong>Hanna Kasianova</strong><br>Senior Inspector of the Center for Work with International Students</figcaption></figure></div>"
     },
     {
-      "heading": "Preparatory Department for international students",
+      "heading": "Preparatory Department for Foreign Citizens and Stateless Persons",
       "html": "<p>The Preparatory Department is a unit of the University that develops the language competence of foreign citizens for further study at H. S. Skovoroda Kharkiv National Pedagogical University or another Ukrainian educational institution.</p>"
     },
     {

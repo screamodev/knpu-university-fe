@@ -1330,6 +1330,10 @@
       "admissionCtaText": "Invitation for study, required documents, admission procedure, deadlines and tuition fees.",
       "admissionCtaButton": "See admission terms"
     },
+    "preparatoryForeign": {
+      "title": "Preparatory Department for Foreign Citizens and Stateless Persons",
+      "subtitle": "A unit of the University that develops the language competence of foreign citizens for further study."
+    },
     "staffConference": {
       "tag": "Governing bodies",
       "title": "Conference of the Staff",

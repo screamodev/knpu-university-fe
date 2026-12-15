@@ -978,6 +978,7 @@ export const STRUCTURE_GROUPS: StructureGroup[] = [
           {
             name: 'Підготовче відділення для іноземних громадян та осіб без громадянства',
             nameEn: 'Preparatory Department for Foreign Citizens and Stateless Persons',
+            path: '/university/structure/preparatory-foreign',
           },
         ],
       },

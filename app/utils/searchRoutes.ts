@@ -57,6 +57,7 @@ export const LOCALE_ROUTE_OVERRIDES: Record<string, string> = {
   'university.rectorOffice': '/university/structure/rector-office',
   'university.labourSafety': '/university/structure/labour-safety',
   'university.internationalEducation': '/university/structure/international-education',
+  'university.preparatoryForeign': '/university/structure/preparatory-foreign',
 }
 
 /** `dissertationCouncils` → `dissertation-councils`. */

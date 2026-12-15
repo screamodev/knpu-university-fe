@@ -313,6 +313,18 @@ const segments = computed(() => {
   border-radius: theme('borderRadius.12');
 }
 
+/*
+ * Опублікований Google Doc («Файл → Опублікувати в інтернеті») — звичайна сторінка, не відео:
+ * висоту задає розмітка (`style="height:…"`, як на старому сайті), 16:9 тут не підходить.
+ */
+.news-article-md iframe[src*='docs.google.com/document/'] {
+  aspect-ratio: auto;
+  height: 500px;
+  border: 1px solid theme('colors.border');
+  background: #fff;
+  border-radius: 0;
+}
+
 /* A document from our own file library — PDFs read as portrait, not widescreen. */
 .news-article-md iframe[src*='/assets/'] {
   aspect-ratio: 3 / 4;

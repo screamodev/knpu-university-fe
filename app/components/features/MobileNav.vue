@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { NavLink } from '~/composables/useNavigation'
-import { ADMISSIONS_LEGACY_URL, LEGACY_SITE_URL } from '~/utils/externalSites'
+import { LEGACY_SITE_URL } from '~/utils/externalSites'
 
 const { t, localePath, switchLocalePath } = useSafeI18nWithRouter()
 const { isOpen, openIndex, close, toggleAccordion } = useMobileNav()
@@ -107,15 +107,13 @@ function linkKey(link: NavLink): string {
       </li>
     </ul>
     <div class="mt-6 flex flex-col gap-3">
-      <a
-        :href="ADMISSIONS_LEGACY_URL"
-        target="_blank"
-        rel="noopener noreferrer"
+      <NuxtLink
+        :to="localePath('/admissions/archive/2026')"
         class="block text-center bg-gold text-navy-deep py-3.5 rounded-[10px] font-bold no-underline text-[15px]"
         @click="close"
       >
         {{ t('header.vstup2026') }}
-      </a>
+      </NuxtLink>
       <!-- Верхня панель із цим посиланням сховна на мобільному, тож дублюємо його тут. -->
       <a
         :href="LEGACY_SITE_URL"

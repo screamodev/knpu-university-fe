@@ -35,8 +35,8 @@ const TRIGGER_CLASS
       :class="{ relative: position(index) !== 'wide' }"
     >
       <!--
-        Пункт із мегаменю. «Вступ» тепер веде на приймальну комісію старого сайту, тож заголовок
-        буває зовнішнім посиланням — але список під ним лишається.
+        Пункт із мегаменю. Заголовок «Вступ» — це посилання (на сторінку кампанії 2026 року), але
+        список під ним лишається; заголовок може бути й зовнішнім посиланням.
       -->
       <template v-if="item.columns?.length">
         <a
@@ -52,6 +52,17 @@ const TRIGGER_CLASS
             aria-hidden
           />
         </a>
+        <NuxtLink
+          v-else-if="item.path"
+          :to="localePath(item.path)"
+          :class="TRIGGER_CLASS"
+        >
+          {{ t(item.labelKey) }}
+          <span
+            class="w-2 h-2 border-r border-b border-current rotate-45 -translate-y-px shrink-0 transition-transform duration-280 group-hover:rotate-[-135deg] group-hover:-translate-y-px"
+            aria-hidden
+          />
+        </NuxtLink>
         <button
           v-else
           type="button"

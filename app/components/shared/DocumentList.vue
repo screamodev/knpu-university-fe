@@ -150,7 +150,7 @@ function meta(item: DirectusDocument): string {
 
     <div v-else-if="visibleDocuments.length" class="space-y-3">
       <template v-for="group in groupedDocuments" :key="group.key">
-        <h3 v-if="group.label" class="font-playfair text-lg font-semibold text-navy pt-3">
+        <h3 v-if="group.label" class="font-playfair text-lg font-semibold text-navy pt-3 whitespace-pre-line">
           {{ group.label }}
         </h3>
 

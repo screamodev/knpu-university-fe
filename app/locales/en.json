@@ -2484,6 +2484,7 @@
       "regulationsDirectives": "Directives",
       "regulationsTemplates": "Document templates",
       "programmesIntro": "The university’s study programmes by degree level and year.",
+      "alternativeTitle": "Alternative courses",
       "freeChoiceTitle": "Elective courses",
       "ratingTitle": "Student performance ranking",
       "ratingCta": "Open the ratings"
@@ -2771,6 +2772,12 @@
       "scheduleTitle": "Class schedule",
       "surveyTitle": "Online survey on elective courses",
       "backLink": "Back to «For students»"
+    },
+    "alternativeDisciplines": {
+      "tag": "Study",
+      "subtitle": "Alternative courses",
+      "partTimeTitle": "For part-time students of higher education institution",
+      "backLink": "Back to the «For students» section"
     },
     "firstYear": {
       "tag": "Education",

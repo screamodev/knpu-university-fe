@@ -241,6 +241,21 @@ function dossierFiles(dossier: DirectusAccreditationDossier): FileLinkItem[] {
           {{ t('education.quality.studentsIntro') }}
         </p>
 
+        <!-- Альтернативні навчальні дисципліни — перед дисциплінами вільного вибору (правка 15.12). -->
+        <h3 class="font-playfair text-xl font-bold text-navy mb-4">
+          {{ t('education.quality.alternativeTitle') }}
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+          <NuxtLink
+            :to="localePath('/education/alternative-disciplines/part-time')"
+            class="rounded-16 border border-border p-6 no-underline hover:border-gold transition-colors"
+          >
+            <span class="block font-playfair text-lg font-semibold text-navy">
+              {{ t('education.alternativeDisciplines.partTimeTitle') }}
+            </span>
+          </NuxtLink>
+        </div>
+
         <h3 class="font-playfair text-xl font-bold text-navy mb-4">
           {{ t('education.quality.freeChoiceTitle') }}
         </h3>

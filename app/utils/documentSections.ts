@@ -41,6 +41,8 @@ export const DOCUMENT_SECTIONS = [
   'free-choice-bachelor-schedule',
   'free-choice-master-syllabi',
   'free-choice-master-schedule',
+  // Альтернативні навчальні дисципліни для заочної форми: перелік із PDF програм (правка 15.12).
+  'alternative-disciplines-part-time',
   'digital-center',
   'admissions-committee',
   // Вступна кампанія: the lists the admissions office has to publish each year.

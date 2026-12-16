@@ -53,6 +53,16 @@ useHead({
   meta: [{ name: 'description', content: () => unitSummary.value || unitName.value }],
 })
 
+/** Кнопки-посилання під контактами, з урахуванням вкладки, для якої вони задані. */
+const sidebarLinks = computed(() =>
+  (manifest.value?.sidebarLinks ?? [])
+    .filter(link => !link.tabs || link.tabs.includes(props.tab))
+    .map(link => ({
+      url: link.url,
+      label: (locale.value === 'en' && link.label.en) || link.label.uk,
+    })),
+)
+
 const hasContentBody = computed(() => (manifest.value?.tabs ?? []).includes(props.tab))
 
 /** A tab backed by the `documents` collection instead of by migrated prose. */
@@ -205,6 +215,18 @@ const showAudienceCta = computed(
             :contacts="manifest.contacts"
             :kind="unit.kind"
           />
+          <!-- Кнопки під контактами (симулятори НМТ, факультет історії і права, 16.12). -->
+          <a
+            v-for="link in sidebarLinks"
+            :key="link.url"
+            :href="link.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block text-center py-3 px-3 rounded-12 bg-navy text-white text-[13px] font-semibold no-underline transition-colors duration-280 hover:bg-gold hover:text-navy-deep"
+          >
+            {{ link.label }}&nbsp;↗
+            <span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+          </a>
           <SharedStructureUnitAnnouncements
             v-if="tab === 'home' && !manifest?.hideAnnouncements"
             :unit-category-slug="homeNewsCategory"

@@ -139,6 +139,11 @@ export interface StructureUnitManifestEntry {
   /** Button «Оголошення» under the contacts, leading to the unit's own announcements page. */
   announcementsUrl?: string
   /**
+   * Кнопки-посилання під контактами (симулятори НМТ, факультет історії і права, правка 16.12).
+   * `tabs` — на яких вкладках їх показувати; без нього — на всіх.
+   */
+  sidebarLinks?: { label: { uk: string; en?: string }; url: string; tabs?: StructureTabId[] }[]
+  /**
    * The unit's own tab bar, in order, mixing its tabs with outbound links. When set, only the
    * tabs listed here exist (plus Головна) — a derived tab such as Новини is hidden unless listed.
    */

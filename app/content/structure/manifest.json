@@ -69,7 +69,36 @@
         "uk": "Виховна діяльність",
         "en": "Educational activities"
       }
-    }
+    },
+    "sidebarLinks": [
+      {
+        "label": {
+          "uk": "Симулятор НМТ з історії України 2027"
+        },
+        "url": "https://www.mathcorporation.com/quizzes/ukraine-history-nmt",
+        "tabs": [
+          "admission"
+        ]
+      },
+      {
+        "label": {
+          "uk": "Симулятор НМТ з географії 2027"
+        },
+        "url": "https://www.mathcorporation.com/quizzes/geography-nmt",
+        "tabs": [
+          "admission"
+        ]
+      },
+      {
+        "label": {
+          "uk": "Симулятор НМТ 2027"
+        },
+        "url": "https://www.mathcorporation.com/nmt-simulator",
+        "tabs": [
+          "admission"
+        ]
+      }
+    ]
   },
   "kafedra-anatomiyi-i-fiziologiyi-lyudyny": {
     "legacyUrl": "https://old.hnpu.edu.ua/uk/division/kafedra-anatomiyi-i-fiziologiyi-lyudyny-imeni-profesora-yar-synelnykova",

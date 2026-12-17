@@ -48,6 +48,7 @@ const TAB_ICONS: Record<StructureTabId, LinkTileIcon> = {
   announcements: 'globe',
   events: 'globe',
   'video-presentation': 'link',
+  'virtual-guide': 'globe',
 }
 
 const { data } = await useAsyncData(

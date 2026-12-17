@@ -1235,6 +1235,7 @@
       "education",
       "announcements",
       "events",
+      "virtual-guide",
       "video-presentation"
     ],
     "contacts": {
@@ -1266,6 +1267,10 @@
         "uk": "Анонси подій",
         "en": "Event announcements"
       },
+      "virtual-guide": {
+        "uk": "Віртуальний гід",
+        "en": "Virtual guide"
+      },
       "video-presentation": {
         "uk": "Відеопрезентація",
         "en": "Video presentation"
@@ -1278,6 +1283,7 @@
       "education",
       "announcements",
       "events",
+      "virtual-guide",
       "video-presentation"
     ]
   },

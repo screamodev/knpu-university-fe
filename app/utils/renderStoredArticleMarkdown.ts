@@ -88,6 +88,8 @@ const articleHtmlPurifyConfig: Config = {
     'allow',
     'allowfullscreen',
     'frameborder',
+    // Ізольовані власні вбудовування (`/embeds/…`): інтерактивні моделі працюють лише зі скриптами.
+    'sandbox',
   ],
   ALLOW_DATA_ATTR: false,
 }
@@ -166,6 +168,8 @@ function isOwnAsset(src: string): boolean {
 
 function isAllowedEmbed(src: string): boolean {
   if (isOwnAsset(src)) return true
+  // Статичні сторінки-вбудовування з `public/embeds/` (правка 17.12: моделі Центру розвитку компетентностей).
+  if (/^\/embeds\/[\w./-]+$/.test(src.trim()) && !src.includes('..')) return true
   try {
     const url = new URL(src, 'https://placeholder.invalid')
     return url.protocol === 'https:' && EMBED_HOSTS.has(url.hostname)

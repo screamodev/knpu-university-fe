@@ -1,0 +1,715 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Центр розвитку компетентностей</title>
+<meta name="claude:search" content="Інтерактивна 3D-модель навчальної аудиторії «Центр розвитку компетентностей»: два ряди парт з комп’ютерами, стіл викладача біля вікна, інтерактивна панель, 3D-принтер, 3D-сканер, книжковий сканер, PTZ-камери, кабель-канали та монітор 40 дюймів у куті. Модель можна обертати та наближати, перемикати вигляд (3D, зверху, від входу, від вікна) і підсвічувати обладнання за умовними позначеннями. Схожа на тривимірний план приміщення або планування класу.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: креслярський аркуш. Ліворуч 3D-вікно моделі, праворуч умовні позначення; на телефоні позначення йдуть стрічкою під моделлю. */
+:root{
+  --bg:#eceff2; --sheet:#f8f9fa; --fg:#18212a; --muted:#566471; --line:#c6cfd7;
+  --accent:#d4521a; --stage:#dde4ea;
+  --f-sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1418; --sheet:#171d23; --fg:#e7ecf0; --muted:#95a3af; --line:#2b353e;
+    --accent:#ff8a4c; --stage:#1a2229; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1418; --sheet:#171d23; --fg:#e7ecf0; --muted:#95a3af; --line:#2b353e;
+  --accent:#ff8a4c; --stage:#1a2229; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:14px/1.45 var(--f-sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:12px;
+}
+.app{height:100%; display:flex; flex-direction:column; gap:12px; min-height:0}
+.head{display:flex; justify-content:space-between; align-items:flex-end; gap:12px 24px; flex-wrap:wrap; padding-bottom:10px; border-bottom:1px solid var(--line)}
+.kicker{margin:0 0 2px; font:500 11px/1.2 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}
+h1{margin:0; font-size:clamp(18px,2.6vw,26px); line-height:1.15; font-weight:600; letter-spacing:-.01em; text-wrap:balance}
+.note{margin:0; font:400 12px/1.3 var(--f-mono); color:var(--muted)}
+.main{flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) 292px; gap:12px}
+.stage{position:relative; min-width:0; min-height:260px; background:var(--stage); border:1px solid var(--line); border-radius:6px; overflow:hidden}
+#gl{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; outline:none}
+.panel{background:var(--sheet); border:1px solid var(--line); border-radius:6px}
+.views{position:absolute; top:10px; left:10px; right:10px; display:flex; flex-wrap:wrap; gap:2px; width:max-content; max-width:calc(100% - 20px); padding:3px; z-index:3}
+button{font:inherit; color:inherit}
+.views button{border:0; background:transparent; color:var(--muted); padding:6px 11px; border-radius:4px; font-size:12.5px; font-weight:500; cursor:pointer}
+.views button:hover{color:var(--fg)}
+.views button[aria-pressed="true"]{background:var(--fg); color:var(--bg)}
+.opts{position:absolute; left:10px; bottom:10px; display:flex; gap:14px; padding:7px 12px; font-size:12.5px; z-index:3}
+.opts label{display:flex; align-items:center; gap:7px; cursor:pointer; color:var(--muted)}
+.opts input{accent-color:var(--accent); margin:0; width:15px; height:15px}
+.hint{position:absolute; right:12px; bottom:12px; margin:0; font:400 11.5px/1.3 var(--f-mono); color:var(--muted); z-index:2; pointer-events:none; text-align:right}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.loading{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:10px; z-index:4; background:var(--stage); color:var(--muted); font:400 13px var(--f-mono); text-align:center; padding:16px}
+.loading[hidden]{display:none}
+.loading i{width:14px; height:14px; border-radius:50%; border:2px solid var(--line); border-top-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.loading i{animation:spin .9s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.legend{padding:14px; display:flex; flex-direction:column; gap:10px; min-height:0; min-width:0; overflow:hidden}
+.legend h2{margin:0; font:500 11px/1.2 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.legend ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; flex:1 1 auto; min-height:0; overflow-y:auto}
+.item{width:100%; display:flex; align-items:center; gap:10px; text-align:left; padding:6px 8px; border:0; border-radius:4px; background:transparent; cursor:pointer; line-height:1.3}
+.item:hover{background:var(--stage)}
+.item[aria-pressed="true"]{background:var(--stage); box-shadow:inset 0 0 0 1px var(--accent)}
+.item small{display:block; color:var(--muted); font-size:11.5px}
+.sw{flex:none; width:18px; height:18px; border-radius:3px; background:var(--c); border:1px solid rgba(0,0,0,.22)}
+.sw.round{border-radius:50%}
+.sw.arc{border-radius:0 100% 0 0}
+.sw.glass{background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 2px no-repeat,var(--c); border-color:#2a7fc0; box-shadow:inset 0 0 0 2px #fff}
+.detail{margin-top:auto; border-top:1px solid var(--line); padding-top:10px; font-size:13px; color:var(--muted); min-height:6.2em}
+.detail strong{display:block; color:var(--fg); font-weight:600; margin-bottom:2px}
+@media (max-width:860px){
+  .main{grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto}
+  .legend{padding:10px 12px; gap:6px; overflow:visible}
+  .legend h2,.hint,.item small{display:none}
+  .legend ul{flex-direction:row; flex:none; overflow-x:auto; overflow-y:hidden; gap:6px; padding-bottom:4px}
+  .item{width:auto; flex:none; white-space:nowrap; border:1px solid var(--line); padding:6px 10px}
+  .detail{margin-top:0; border-top:0; padding-top:0; min-height:3.4em; font-size:12.5px}
+  .stage{min-height:300px}
+  .note{display:none}
+}
+</style>
+
+</head><body>
+<div class="app">
+  <header class="head">
+    <div>
+      <p class="kicker">План аудиторії</p>
+      <h1>Центр розвитку компетентностей</h1>
+    </div>
+    <p class="note">3D-модель за кресленням · масштаб умовний</p>
+  </header>
+  <div class="main">
+    <section class="stage" id="stage" aria-label="Інтерактивна 3D-модель аудиторії">
+      <canvas id="gl" role="img" aria-label="3D-модель аудиторії: два ряди парт з комп’ютерами, стіл викладача біля вікна, інтерактивна панель, 3D-принтер і 3D-сканер"></canvas>
+      <div class="views panel" role="group" aria-label="Вигляд">
+        <button type="button" data-view="iso" aria-pressed="true">3D</button>
+        <button type="button" data-view="top" aria-pressed="false">Зверху</button>
+        <button type="button" data-view="door" aria-pressed="false">Від входу</button>
+        <button type="button" data-view="window" aria-pressed="false">Від вікна</button>
+      </div>
+      <div class="opts panel">
+        <label for="optWalls"><input type="checkbox" id="optWalls" checked>Стіни</label>
+      </div>
+      <p class="hint">Перетягніть, щоб обертати<br>Колесо миші: масштаб</p>
+      <div class="loading" id="loading"><i></i><span>Збираю модель аудиторії…</span></div>
+    </section>
+    <aside class="legend panel" aria-label="Умовні позначення">
+      <h2>Умовні позначення</h2>
+      <ul>
+        <li><button type="button" class="item" data-cat="board" aria-pressed="false"><i class="sw" style="--c:#20262c"></i><span>Інтерактивна панель 75"<small>на пересувній стійці</small></span></button></li>
+        <li><button type="button" class="item" data-cat="laptop" aria-pressed="false"><i class="sw" style="--c:#9aa3ab"></i><span>Ноутбук Acer TravelMate</span></button></li>
+        <li><button type="button" class="item" data-cat="matrix" aria-pressed="false"><i class="sw" style="--c:#1b2127"></i><span>Матричний комутатор 4×4</span></button></li>
+        <li><button type="button" class="item" data-cat="camera" aria-pressed="false"><i class="sw round" style="--c:#2b333b"></i><span>Камери PTZ<small>2 шт. на стінах</small></span></button></li>
+        <li><button type="button" class="item" data-cat="capture" aria-pressed="false"><i class="sw" style="--c:#3a424a"></i><span>Пристрій захвату HDMI–USB<small>поруч із 3D-сканером</small></span></button></li>
+        <li><button type="button" class="item" data-cat="amp" aria-pressed="false"><i class="sw" style="--c:#242c33"></i><span>Підсилювач</span></button></li>
+        <li><button type="button" class="item" data-cat="ceiling" aria-pressed="false"><i class="sw round" style="--c:#aab2b9"></i><span>Гучномовці для стелі<small>4 шт. під стелею</small></span></button></li>
+        <li><button type="button" class="item" data-cat="mic" aria-pressed="false"><i class="sw round" style="--c:#2f353b"></i><span>Мікрофонна система Sennheiser</span></button></li>
+        <li><button type="button" class="item" data-cat="admin" aria-pressed="false"><i class="sw" style="--c:#1f7a4d"></i><span>Адмін-комп’ютер<small>біля нижньої стіни</small></span></button></li>
+        <li><button type="button" class="item" data-cat="monitor40" aria-pressed="false"><i class="sw" style="--c:#2b3a55"></i><span>Монітор 40" і стелеве кріплення</span></button></li>
+        <li><button type="button" class="item" data-cat="cables" aria-pressed="false"><i class="sw" style="--c:#f2b705"></i><span>Кабелі ШВВП та S-FTP</span></button></li>
+        <li><button type="button" class="item" data-cat="printing" aria-pressed="false"><i class="sw round" style="--c:#e8641b"></i><span>3D-принтер Bambu Lab</span></button></li>
+        <li><button type="button" class="item" data-cat="scanner3d" aria-pressed="false"><i class="sw round" style="--c:#d9dde1"></i><span>3D-сканер Lynx</span></button></li>
+        <li><button type="button" class="item" data-cat="tablets" aria-pressed="false"><i class="sw" style="--c:#3b4652"></i><span>Графічні планшети VEIKK A30</span></button></li>
+        <li><button type="button" class="item" data-cat="workstation" aria-pressed="false"><i class="sw" style="--c:#4a7fb5"></i><span>Комп’ютер, монітор 27", клавіатура, миша<small>11 робочих місць</small></span></button></li>
+        <li><button type="button" class="item" data-cat="wifiaudio" aria-pressed="false"><i class="sw" style="--c:#15191d"></i><span>Wifi аудіо система</span></button></li>
+        <li><button type="button" class="item" data-cat="scanner" aria-pressed="false"><i class="sw" style="--c:#8fa3b5"></i><span>Книжковий сканер A3</span></button></li>
+      </ul>
+      <div class="detail" id="detail" aria-live="polite"><strong>Оберіть позначення</strong>Натисніть пункт легенди або предмет у моделі, щоб підсвітити його.</div>
+    </aside>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+var T=window.THREE;
+var stage=document.getElementById('stage');
+var canvas=document.getElementById('gl');
+var loadEl=document.getElementById('loading');
+var detail=document.getElementById('detail');
+function fail(msg){loadEl.textContent=msg;loadEl.hidden=false;}
+if(!T||!T.OrbitControls){fail('Не вдалося завантажити 3D-бібліотеку. Оновіть сторінку.');return;}
+var renderer;
+try{renderer=new T.WebGLRenderer({canvas:canvas,antialias:true});}
+catch(e){fail('Цей браузер не підтримує WebGL, тому 3D-модель недоступна.');return;}
+
+function build(){
+var W=12.0,D=7.3,WH=2.9,WT=0.22;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var css=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();};
+var isDark=function(){var t=document.documentElement.getAttribute('data-theme');return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);};
+var pal=function(){return isDark()
+  ?{floor:'#26303a',minor:'rgba(150,185,215,0.10)',major:'rgba(150,185,215,0.24)',wall:0x5c5a4c,cap:0x2f353b,skirt:0x403f35}
+  :{floor:'#d6dde4',minor:'rgba(52,86,120,0.16)',major:'rgba(52,86,120,0.34)',wall:0xece7cc,cap:0x8a9298,skirt:0xc4be9f};};
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.outputEncoding=T.sRGBEncoding;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=T.PCFSoftShadowMap;
+
+var scene=new T.Scene();
+var camera=new T.PerspectiveCamera(36,1.6,0.1,120);
+var controls=new T.OrbitControls(camera,canvas);
+controls.enableDamping=!reduce;controls.dampingFactor=0.08;
+controls.minDistance=2.5;controls.maxDistance=34;
+controls.maxPolarAngle=Math.PI/2-0.03;controls.screenSpacePanning=false;
+
+var hemi=new T.HemisphereLight(0xffffff,0x8a93a0,0.62);scene.add(hemi);
+var sun=new T.DirectionalLight(0xffffff,0.68);
+sun.position.set(1,15,13);sun.target.position.set(6,0,3.65);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-11;sun.shadow.camera.right=11;sun.shadow.camera.top=9;sun.shadow.camera.bottom=-9;
+sun.shadow.camera.near=2;sun.shadow.camera.far=40;sun.shadow.bias=-0.0006;sun.shadow.radius=3;
+scene.add(sun);scene.add(sun.target);
+var fill=new T.DirectionalLight(0xdfe9f5,0.18);fill.position.set(18,8,-4);scene.add(fill);
+
+/* ---------- helpers ---------- */
+var ACC=new T.Color('#d4521a');
+var byCat={};
+function M(c,o){return new T.MeshStandardMaterial(Object.assign({color:c,roughness:0.62,metalness:0.04},o||{}));}
+function basic(c){return new T.MeshBasicMaterial({color:c});}
+function B(p,w,h,d,mat,x,y,z){var m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m;}
+function C(p,rt,rb,h,mat,x,y,z,seg){var m=new T.Mesh(new T.CylinderGeometry(rt,rb,h,seg||28),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m;}
+function PL(p,w,h,mat,x,y,z){var m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.position.set(x,y,z);p.add(m);return m;}
+function tag(obj,cat){obj.traverse(function(o){
+  if(!o.isMesh)return;
+  var old=o.userData.cat;
+  if(old&&byCat[old]){var i=byCat[old].indexOf(o);if(i>=0)byCat[old].splice(i,1);}
+  o.userData.cat=cat;(byCat[cat]=byCat[cat]||[]).push(o);
+});}
+
+/* ---------- canvas textures ---------- */
+var SANS='"IBM Plex Sans", system-ui, sans-serif';
+function ctex(c){var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t;}
+var texCache={};
+function screenTex(kind){
+  if(texCache[kind])return texCache[kind];
+  var c=document.createElement('canvas'),x;
+  if(kind==='desk'){
+    c.width=320;c.height=180;x=c.getContext('2d');
+    var g=x.createLinearGradient(0,0,320,180);g.addColorStop(0,'#2c5b95');g.addColorStop(1,'#10223b');
+    x.fillStyle=g;x.fillRect(0,0,320,180);
+    x.fillStyle='rgba(255,255,255,.92)';x.fillRect(28,22,160,104);
+    x.fillStyle='#cfdae6';x.fillRect(28,22,160,14);
+    x.fillStyle='#9fb4c9';for(var i=0;i<5;i++)x.fillRect(40,48+i*14,110-i*9,6);
+    x.fillStyle='rgba(255,255,255,.22)';x.fillRect(204,38,92,62);
+    x.fillStyle='rgba(8,16,28,.88)';x.fillRect(0,158,320,22);
+    x.fillStyle='#5aa9ff';x.fillRect(8,163,12,12);
+  }else if(kind==='cad'){
+    c.width=320;c.height=180;x=c.getContext('2d');
+    x.fillStyle='#161d26';x.fillRect(0,0,320,180);
+    x.strokeStyle='rgba(120,160,200,.22)';x.lineWidth=1;
+    for(var a=0;a<320;a+=20){x.beginPath();x.moveTo(a,0);x.lineTo(a,180);x.stroke();}
+    for(var b=0;b<180;b+=20){x.beginPath();x.moveTo(0,b);x.lineTo(320,b);x.stroke();}
+    x.strokeStyle='#ff9b5c';x.lineWidth=3;
+    x.strokeRect(100,50,90,70);x.strokeRect(130,28,90,70);
+    [[100,50,130,28],[190,50,220,28],[100,120,130,98],[190,120,220,98]].forEach(function(l){x.beginPath();x.moveTo(l[0],l[1]);x.lineTo(l[2],l[3]);x.stroke();});
+    x.fillStyle='#233140';x.fillRect(0,0,56,180);
+  }else if(kind==='art'){
+    c.width=320;c.height=180;x=c.getContext('2d');
+    x.fillStyle='#f6f4ee';x.fillRect(0,0,320,180);
+    x.lineCap='round';x.lineWidth=9;
+    [['#e8641b',[30,130,90,40,150,120,210,50]],['#2a5db0',[40,60,110,150,180,60,270,130]],['#2fa37a',[200,150,240,70,290,110,300,40]]].forEach(function(s){
+      x.strokeStyle=s[0];x.beginPath();x.moveTo(s[1][0],s[1][1]);
+      x.bezierCurveTo(s[1][2],s[1][3],s[1][4],s[1][5],s[1][6],s[1][7]);x.stroke();});
+    x.fillStyle='#1d2630';x.fillRect(0,0,320,12);
+  }else if(kind==='board'){
+    c.width=512;c.height=288;x=c.getContext('2d');
+    var bg=x.createLinearGradient(0,0,512,288);bg.addColorStop(0,'#16345c');bg.addColorStop(1,'#0b1a30');
+    x.fillStyle=bg;x.fillRect(0,0,512,288);
+    x.fillStyle='#ffffff';x.font='600 30px '+SANS;x.fillText('Центр розвитку',32,92);x.fillText('компетентностей',32,132);
+    x.fillStyle='#ffb347';x.fillRect(32,152,96,6);
+    ['#e8641b','#2fa37a','#5aa9ff','#f2c14e'].forEach(function(col,i){x.fillStyle=col;x.fillRect(32+i*84,196,72,52);});
+    x.fillStyle='rgba(255,255,255,.12)';x.fillRect(330,36,150,216);
+  }else if(kind==='wide'){
+    c.width=504;c.height=216;x=c.getContext('2d');
+    var wg=x.createLinearGradient(0,0,504,216);wg.addColorStop(0,'#1b3a63');wg.addColorStop(1,'#0c1a2e');
+    x.fillStyle=wg;x.fillRect(0,0,504,216);
+    x.fillStyle='rgba(255,255,255,.92)';x.fillRect(22,20,200,120);
+    x.fillStyle='#cfdae6';x.fillRect(22,20,200,16);
+    x.fillStyle='#9fb4c9';for(var q=0;q<6;q++)x.fillRect(34,50+q*14,150-q*12,7);
+    x.fillStyle='rgba(255,255,255,.2)';x.fillRect(240,20,110,120);x.fillRect(364,20,118,56);x.fillRect(364,86,118,54);
+    x.fillStyle='rgba(8,16,28,.9)';x.fillRect(0,190,504,26);
+    x.fillStyle='#5aa9ff';x.fillRect(10,196,14,14);
+  }
+  var t=ctex(c);texCache[kind]=t;return t;
+}
+function screenMat(kind){return new T.MeshBasicMaterial({map:screenTex(kind)});}
+function bannerTex(){
+  var c=document.createElement('canvas');c.width=328;c.height=800;var x=c.getContext('2d');
+  x.fillStyle='#ffffff';x.fillRect(0,0,328,800);
+  var g=x.createLinearGradient(0,0,328,520);g.addColorStop(0,'#e8f0fb');g.addColorStop(1,'#cfe0f6');
+  x.fillStyle=g;x.fillRect(0,0,328,520);
+  x.fillStyle='#1f58b8';x.fillRect(36,60,110,110);
+  x.fillStyle='#ffffff';x.font='700 96px '+SANS;x.fillText('L',64,150);
+  x.fillStyle='#f6c42d';x.fillRect(36,190,250,10);x.fillRect(36,214,170,10);
+  x.fillStyle='#1f58b8';x.font='700 44px '+SANS;x.fillText('LECTURE',36,620);
+  x.fillStyle='#f6c42d';x.fillRect(0,700,328,100);
+  return ctex(c);
+}
+
+/* ---------- floor ---------- */
+var floorMat=new T.MeshStandardMaterial({color:0xffffff,roughness:0.95,metalness:0});
+function floorTex(p){
+  var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d');
+  x.fillStyle=p.floor;x.fillRect(0,0,256,256);
+  x.lineWidth=2;x.strokeStyle=p.minor;x.beginPath();x.moveTo(128,0);x.lineTo(128,256);x.moveTo(0,128);x.lineTo(256,128);x.stroke();
+  x.strokeStyle=p.major;x.strokeRect(1,1,254,254);
+  var t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(W,D);
+  t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.encoding=T.sRGBEncoding;return t;
+}
+var floor=new T.Mesh(new T.PlaneGeometry(W,D),floorMat);
+floor.rotation.x=-Math.PI/2;floor.position.set(W/2,0,D/2);floor.receiveShadow=true;scene.add(floor);
+
+/* ---------- walls ---------- */
+var wallMat=M(0xece7cc,{roughness:0.92}),capMat=M(0x8a9298,{roughness:0.7}),skirtMat=M(0xc4be9f,{roughness:0.8});
+var walls={north:new T.Group(),south:new T.Group(),west:new T.Group(),east:new T.Group()};
+Object.keys(walls).forEach(function(k){scene.add(walls[k]);});
+function wseg(g,x0,x1,z0,z1,y0,y1){
+  var m=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),wallMat);
+  m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.receiveShadow=true;g.add(m);
+  if(y1>=WH-0.001){var c=new T.Mesh(new T.BoxGeometry(x1-x0,0.06,z1-z0),capMat);c.position.set(m.position.x,WH+0.03,m.position.z);g.add(c);}
+}
+var DZ0=5.95,DZ1=6.75,WZ0=2.57,WZ1=4.95,WY0=0.9,WY1=2.2;
+wseg(walls.north,-WT,W+WT,-WT,0,0,WH);
+wseg(walls.south,-WT,W+WT,D,D+WT,0,WH);
+wseg(walls.west,-WT,0,0,DZ0,0,WH);
+wseg(walls.west,-WT,0,DZ1,D,0,WH);
+wseg(walls.west,-WT,0,DZ0,DZ1,2.1,WH);
+wseg(walls.east,W,W+WT,0,WZ0,0,WH);
+wseg(walls.east,W,W+WT,WZ1,D,0,WH);
+wseg(walls.east,W,W+WT,WZ0,WZ1,0,WY0);
+wseg(walls.east,W,W+WT,WZ0,WZ1,WY1,WH);
+[[walls.north,W/2,0.045,0.01,W,0.02],[walls.south,W/2,0.045,D-0.01,W,0.02]].forEach(function(s){B(s[0],s[4],0.09,s[5],skirtMat,s[1],s[2],s[3]).castShadow=false;});
+B(walls.east,0.02,0.09,D,skirtMat,W-0.01,0.045,D/2).castShadow=false;
+B(walls.west,0.02,0.09,DZ0,skirtMat,0.01,0.045,DZ0/2).castShadow=false;
+B(walls.west,0.02,0.09,D-DZ1,skirtMat,0.01,0.045,(DZ1+D)/2).castShadow=false;
+
+/* window: blue glass in a white frame with a cross mullion and a sill */
+var winG=new T.Group();walls.east.add(winG);
+var frameM=M(0xffffff,{roughness:0.45});
+var WZc=(WZ0+WZ1)/2,WYc=(WY0+WY1)/2,WWd=WZ1-WZ0,WHt=WY1-WY0,WX=W+WT/2;
+var glassM=new T.MeshStandardMaterial({color:0x4aa8e8,emissive:0x1d7fd0,emissiveIntensity:0.45,roughness:0.15,metalness:0.1,transparent:true,opacity:0.85});
+var gl=new T.Mesh(new T.BoxGeometry(0.03,WHt,WWd),glassM);
+gl.position.set(WX,WYc,WZc);winG.add(gl);
+B(winG,0.16,WHt+0.08,0.08,frameM,WX,WYc,WZ0+0.02);
+B(winG,0.16,WHt+0.08,0.08,frameM,WX,WYc,WZ1-0.02);
+B(winG,0.16,0.08,WWd+0.04,frameM,WX,WY1+0.02,WZc);
+B(winG,0.16,0.08,WWd+0.04,frameM,WX,WY0-0.02,WZc);
+B(winG,0.1,WHt,0.05,frameM,WX,WYc,WZc);
+B(winG,0.1,0.05,WWd,frameM,WX,WYc,WZc);
+B(winG,0.36,0.05,WWd+0.2,frameM,W-0.06,WY0-0.045,WZc);
+var capBlue=new T.Mesh(new T.BoxGeometry(WT,0.014,WWd),basic(0x2f9bf0));
+capBlue.position.set(WX,WH+0.067,WZc);winG.add(capBlue);
+tag(winG,'window');
+
+/* door (swings outward) */
+var doorG=new T.Group();walls.west.add(doorG);
+var dfM=M(0xf2f4f5,{roughness:0.5});
+B(doorG,0.12,2.1,0.06,dfM,-WT/2,1.05,DZ0+0.03);
+B(doorG,0.12,2.1,0.06,dfM,-WT/2,1.05,DZ1-0.03);
+B(doorG,WT,0.012,DZ1-DZ0,M(0x9aa1a7),-WT/2,0.006,(DZ0+DZ1)/2);
+var piv=new T.Group();piv.position.set(-0.1,0,6.72);piv.rotation.y=1.45;doorG.add(piv);
+var leafM=M(0xa87b4f,{roughness:0.6});
+B(piv,0.04,2.04,0.74,leafM,0,1.02,-0.37);
+B(piv,0.03,0.03,0.12,M(0xcfd5da,{metalness:0.6,roughness:0.3}),0.04,1.0,-0.66);
+tag(doorG,'door');
+
+/* ---------- furniture ---------- */
+var WOOD=0xe0a763,WOOD2=0xc98f4d,BENCH=0xebbd85,DARK=0x20262c;
+
+function deskFrame(g,w,d,topCol,back){
+  var top=M(topCol),side=M(WOOD2);
+  B(g,w,0.04,d,top,0,0.73,0);
+  B(g,0.04,0.71,d-0.06,side,-(w/2-0.05),0.355,0);
+  B(g,0.04,0.71,d-0.06,side,(w/2-0.05),0.355,0);
+  if(back)B(g,w-0.12,0.36,0.02,side,0,0.5,-(d/2-0.04));
+}
+function studentDesk(cx,cz,w,face,monW,kind,noTab){
+  var g=new T.Group();g.position.set(cx,0,cz);if(face<0)g.rotation.y=Math.PI;
+  var m=face<0?-1:1,X=function(v){return v*m;},mw=monW||0.58,mh=mw*0.6;
+  deskFrame(g,w,0.72,WOOD,true);
+  var eq=new T.Group();g.add(eq);
+  var dk=M(DARK,{roughness:0.5});
+  var tx=X(-(w/2-0.3));
+  B(eq,0.2,0.42,0.42,dk,tx,0.96,-0.08);
+  B(eq,0.12,0.012,0.004,basic(0x4dd0ff),tx,1.12,0.133);
+  B(eq,0.22,0.012,0.16,dk,0,0.756,-0.17);
+  B(eq,0.035,0.17,0.03,dk,0,0.846,-0.2);
+  B(eq,mw,mh,0.03,dk,0,0.93+mh/2,-0.2);
+  PL(eq,mw-0.04,mh-0.04,screenMat(kind||(face<0?'cad':'desk')),0,0.93+mh/2,-0.2+0.0155);
+  B(eq,0.44,0.018,0.15,M(0x2a3138),0,0.759,0.13);
+  B(eq,0.41,0.004,0.12,M(0x424c56),0,0.769,0.13);
+  B(eq,0.06,0.025,0.1,M(0x2a3138),X(0.3),0.7625,0.14);
+  tag(g,'desks');tag(eq,'workstation');g.userData.eq=eq;
+  var tg=null;
+  if(!noTab){
+    tg=new T.Group();tg.position.set(X(w/2-0.27),0.756,0.12);tg.rotation.y=0.15*m;g.add(tg);
+    B(tg,0.24,0.012,0.17,M(0x2b333b,{roughness:0.4}),0,0,0);
+    var ts=PL(tg,0.21,0.145,basic(0x2a6fb8),0,0.0066,0);ts.rotation.x=-Math.PI/2;
+    var pen=new T.Group();pen.position.set(0,0.0125,0.01);pen.rotation.y=0.5;tg.add(pen);
+    var pb=C(pen,0.0055,0.0055,0.15,M(0x23282e,{roughness:0.4}),0,0,0,12);pb.rotation.z=Math.PI/2;
+    var pr1=C(pen,0.0059,0.0059,0.01,M(0xdfe3e7,{metalness:0.5,roughness:0.3}),-0.055,0,0,12);pr1.rotation.z=Math.PI/2;
+    var pt=C(pen,0.002,0.0055,0.014,M(0xc9d1d8,{metalness:0.4}),0.082,0,0,12);pt.rotation.z=-Math.PI/2;
+    tag(tg,'tablets');
+  }
+  g.userData.tg=tg;
+  scene.add(g);return g;
+}
+function plainTable(cx,cz,w){
+  var g=new T.Group();g.position.set(cx,0,cz);
+  deskFrame(g,w,0.72,WOOD,true);tag(g,'desks');scene.add(g);return g;
+}
+function bench(cx,cz,len,alongZ){
+  var g=new T.Group();g.position.set(cx,0,cz);if(alongZ)g.rotation.y=Math.PI/2;
+  B(g,len,0.05,0.34,M(BENCH),0,0.43,0);
+  var lg=M(0x6e7882,{metalness:0.4,roughness:0.5});
+  [-1,1].forEach(function(a){[-1,1].forEach(function(b){B(g,0.04,0.405,0.04,lg,a*(len/2-0.09),0.2,b*0.12);});});
+  tag(g,'benches');scene.add(g);return g;
+}
+
+/* student rows */
+var i,cx;
+for(i=0;i<7;i++){cx=1.478+1.37*(i+0.5);studentDesk(cx,0.79,1.37,1);bench(cx,1.47,1.25);}
+for(i=0;i<4;i++){cx=3.59+1.5*(i+0.5);studentDesk(cx,3.3,1.5,1);bench(cx,3.99,1.38);}
+
+/* bottom tables */
+plainTable(4.49,6.76,1.72);
+var adm=studentDesk(6.39,6.76,1.69,-1,0.7,null,true);tag(adm.userData.eq,'admin');
+plainTable(8.51,6.76,2.19);
+bench(4.51,6.22,1.65);bench(6.39,6.22,1.55);bench(8.42,6.22,2.0);
+
+/* teacher desk: two joined desks by the window + bench */
+var tchr=new T.Group();tchr.position.set(10.85,0,3.76);scene.add(tchr);
+[-0.46,0.46].forEach(function(dz){var d=new T.Group();d.position.z=dz;deskFrame(d,0.73,0.92,WOOD,false);tchr.add(d);});
+var lap=new T.Group();lap.position.set(0.10,0.75,-0.56);lap.rotation.y=Math.PI/2;tchr.add(lap);
+var lm=M(0x3a434c,{metalness:0.3,roughness:0.4});
+B(lap,0.32,0.018,0.22,lm,0,0.009,0.03);
+var lscr=B(lap,0.32,0.21,0.012,lm,0,0.115,-0.08);lscr.rotation.x=-0.28;
+var lp=PL(lap,0.29,0.18,screenMat('desk'),0,0.115,-0.0735);lp.rotation.x=-0.28;
+tag(tchr,'desks');tag(lap,'laptop');
+bench(11.5,3.76,1.7,true);
+
+/* interactive panel on a mobile stand */
+var pn=new T.Group();pn.position.set(0.62,0,3.72);scene.add(pn);
+var pdk=M(0x1c2127,{roughness:0.45});
+B(pn,0.07,1.0,1.7,pdk,0,1.3,0);
+var psc=PL(pn,1.62,0.92,screenMat('board'),0.036,1.3,0);psc.rotation.y=Math.PI/2;
+[-0.62,0.62].forEach(function(z){
+  B(pn,0.06,1.9,0.06,pdk,-0.06,0.95,z);
+  B(pn,0.8,0.05,0.06,pdk,0.28,0.05,z);
+  C(pn,0.035,0.035,0.03,M(0x8b949c),-0.1,0.015,z);C(pn,0.035,0.035,0.03,M(0x8b949c),0.62,0.015,z);
+});
+B(pn,0.05,0.05,1.3,pdk,-0.06,0.75,0);
+tag(pn,'board');
+
+/* roll-up banner */
+var bn=new T.Group();bn.position.set(0.85,0,1.72);bn.rotation.y=Math.PI/2-0.45;scene.add(bn);
+B(bn,0.9,0.09,0.14,M(0xc5ccd3,{metalness:0.5,roughness:0.4}),0,0.045,0);
+B(bn,0.82,2.0,0.012,new T.MeshStandardMaterial({map:bannerTex(),roughness:0.7}),0,1.1,0);
+B(bn,0.84,0.03,0.02,M(0x8b949c),0,2.12,0);
+tag(bn,'banner');
+
+/* audio: speaker + rack */
+var sp=new T.Group();sp.position.set(3.19,0,6.73);sp.rotation.y=Math.PI;scene.add(sp);
+var spm=M(0x15191d,{roughness:0.5});
+B(sp,0.42,1.05,0.4,spm,0,0.525,0);
+var wf=C(sp,0.14,0.14,0.02,M(0x2a3037,{roughness:0.4}),0,0.4,0.205);wf.rotation.x=Math.PI/2;
+var wc=C(sp,0.045,0.045,0.03,M(0x3a424a),0,0.4,0.21);wc.rotation.x=Math.PI/2;
+var tw=C(sp,0.04,0.04,0.02,M(0x2a3037),0,0.82,0.205);tw.rotation.x=Math.PI/2;
+B(sp,0.3,0.014,0.004,basic(0xff8a4c),0,0.12,0.202);
+B(sp,0.2,0.02,0.03,M(0x2a3037),0,1.07,0);
+tag(sp,'wifiaudio');
+var rk=new T.Group();rk.position.set(4.49,0.75,6.76);rk.rotation.y=Math.PI;scene.add(rk);
+B(rk,0.5,0.09,0.34,M(0x14181c),0,0.045,0);
+B(rk,0.5,0.09,0.006,M(0x1e252b),0,0.045,0.173);
+B(rk,0.12,0.025,0.002,basic(0x4dd0ff),-0.14,0.055,0.178);
+for(i=0;i<4;i++){var kb=C(rk,0.014,0.014,0.014,M(0x9aa3ab,{metalness:0.6}),-0.02+i*0.055,0.045,0.18);kb.rotation.x=Math.PI/2;}
+B(rk,0.012,0.012,0.002,basic(0xff5a3c),0.22,0.07,0.178);
+tag(rk,'amp');
+
+/* matrix switcher 4x4 next to the amplifier */
+var mx=new T.Group();mx.position.set(5.0,0.75,6.76);mx.rotation.y=Math.PI;scene.add(mx);
+B(mx,0.4,0.05,0.22,M(0x1b2127,{roughness:0.45}),0,0.025,0);
+B(mx,0.4,0.05,0.006,M(0x242c33),0,0.025,0.113);
+var mi;
+for(mi=0;mi<4;mi++){B(mx,0.03,0.008,0.002,basic(0x4dd0ff),-0.14+mi*0.045,0.032,0.117);}
+for(mi=0;mi<4;mi++){B(mx,0.03,0.008,0.002,basic(0xffb347),0.03+mi*0.045,0.032,0.117);}
+tag(mx,'matrix');
+
+/* 3D printer */
+var pr=new T.Group();pr.position.set(7.84,0.75,6.65);pr.rotation.y=Math.PI;scene.add(pr);
+var or=M(0xe8641b,{roughness:0.5}),pdm=M(0x1d2228,{roughness:0.5});
+B(pr,0.52,0.12,0.5,pdm,0,0.06,0);
+[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){B(pr,0.03,0.4,0.03,or,s[0]*0.245,0.32,s[1]*0.235);});
+var glm=new T.MeshStandardMaterial({color:0xa8c0d2,transparent:true,opacity:0.22,roughness:0.1,depthWrite:false});
+B(pr,0.5,0.4,0.008,glm,0,0.32,0.245);B(pr,0.5,0.4,0.008,glm,0,0.32,-0.245);
+B(pr,0.008,0.4,0.48,glm,0.255,0.32,0);B(pr,0.008,0.4,0.48,glm,-0.255,0.32,0);
+B(pr,0.54,0.04,0.52,or,0,0.54,0);
+B(pr,0.26,0.01,0.26,M(0x2d3640),0,0.2,0);
+B(pr,0.05,0.05,0.05,M(0xf3a25b),0.03,0.23,0.02);
+B(pr,0.46,0.02,0.03,M(0x9aa3ab,{metalness:0.5}),0,0.46,0);
+B(pr,0.06,0.05,0.05,pdm,0.06,0.42,0);
+B(pr,0.4,0.008,0.02,basic(0xfff1c9),0,0.51,0.2);
+B(pr,0.12,0.07,0.01,basic(0x6fe0ff),0.14,0.065,0.253);
+var spl=C(pr,0.09,0.09,0.07,M(0xf2f2f2,{roughness:0.6}),-0.05,0.64,0);spl.rotation.z=Math.PI/2;
+var spl2=C(pr,0.035,0.035,0.08,M(0x2a5db0),-0.05,0.64,0);spl2.rotation.z=Math.PI/2;
+tag(pr,'printing');
+
+
+/* 40" ultrawide monitor hanging in the right-bottom corner on a ceiling mount */
+var mon=new T.Group();scene.add(mon);
+var mg=new T.Group();mg.position.set(W-0.52,0,D-0.52);mg.rotation.y=-3*Math.PI/4;mon.add(mg);
+var mdk=M(0x15191d,{roughness:0.4}),steel=M(0x8f9aa4,{metalness:0.5,roughness:0.35});
+var MY=1.75;
+B(mg,0.94,0.40,0.04,mdk,0,MY,0);
+PL(mg,0.91,0.37,screenMat('wide'),0,MY,0.0205);
+B(mg,0.12,0.12,0.03,steel,0,MY,-0.035);
+B(mg,0.05,0.05,0.12,steel,0,MY,-0.1);
+C(mg,0.025,0.025,WH-MY,steel,0,(MY+WH)/2,-0.15);
+C(mg,0.08,0.08,0.02,steel,0,WH-0.01,-0.15,32);
+tag(mon,'monitor40');
+
+/* book scanner A3 on a table by the bottom wall, left */
+var bs=new T.Group();bs.position.set(8.62,0.75,6.76);scene.add(bs);
+B(bs,0.5,0.02,0.36,M(0xe9edf0,{roughness:0.6}),0,0.01,-0.02);
+B(bs,0.23,0.012,0.31,M(0xffffff,{roughness:0.9}),-0.115,0.026,-0.02).rotation.z=0.04;
+B(bs,0.23,0.012,0.31,M(0xffffff,{roughness:0.9}),0.115,0.026,-0.02).rotation.z=-0.04;
+B(bs,0.06,0.46,0.05,M(0x2f3943,{roughness:0.5}),0,0.25,0.2);
+B(bs,0.06,0.05,0.3,M(0x2f3943,{roughness:0.5}),0,0.48,0.07);
+B(bs,0.16,0.06,0.08,M(0x1a1f24,{roughness:0.4}),0,0.46,-0.07);
+B(bs,0.2,0.012,0.012,basic(0xfff1c9),0,0.425,-0.07);
+tag(bs,'scanner');
+
+/* 3D scanner: handheld unit on a stand plus a turntable, right of the book scanner */
+var s3=new T.Group();s3.position.set(9.3,0.75,6.68);scene.add(s3);
+C(s3,0.2,0.2,0.03,M(0xd9dde1,{roughness:0.5}),0,0.015,0,40);
+C(s3,0.15,0.15,0.006,M(0x2d3640),0,0.033,0,40);
+C(s3,0.045,0.045,0.12,M(0xf1efe8),0,0.096,0,20);
+C(s3,0.0,0.05,0.07,M(0xf1efe8),0,0.19,0,20);
+B(s3,0.16,0.02,0.12,M(0x2a3138),0,0.01,0.29);
+C(s3,0.015,0.015,0.3,M(0x9aa3ab,{metalness:0.5}),0,0.17,0.29,16);
+var hs=new T.Group();hs.position.set(0,0.34,0.27);hs.rotation.set(-0.35,Math.PI,0);s3.add(hs);
+B(hs,0.07,0.06,0.17,M(0x1a1f24,{roughness:0.4}),0,0,0);
+B(hs,0.05,0.02,0.004,basic(0x4dd0ff),0,0,0.087);
+tag(s3,'scanner3d');
+
+/* HDMI to USB capture device on the table next to the 3D scanner */
+var cp=new T.Group();cp.position.set(8.98,0.75,6.55);scene.add(cp);
+B(cp,0.1,0.025,0.065,M(0x20262c,{roughness:0.5}),0,0.0125,0);
+B(cp,0.03,0.002,0.012,basic(0x4dd0ff),-0.02,0.026,-0.012);
+B(cp,0.012,0.008,0.05,M(0x9aa3ab,{metalness:0.5}),0.03,0.012,0.055);
+tag(cp,'capture');
+
+
+/* ceiling speakers (4): under the ceiling, 2 x 2 grid over the room */
+function ceilSpk(x,z){
+  var g=new T.Group();g.position.set(x,0,z);scene.add(g);
+  var tile=new T.Mesh(new T.BoxGeometry(0.6,0.02,0.6),new T.MeshStandardMaterial({color:0xffffff,roughness:0.9,transparent:true,opacity:0.55,depthWrite:false}));
+  tile.position.set(0,WH-0.01,0);g.add(tile);
+  C(g,0.1,0.1,0.07,M(0xaab2b9,{metalness:0.5,roughness:0.4}),0,WH-0.055,0,32);
+  C(g,0.105,0.105,0.019,M(0xdfe3e7,{metalness:0.3,roughness:0.4}),0,WH-0.0995,0,32);
+  C(g,0.085,0.085,0.004,M(0x3a424a),0,WH-0.1085,0,32);
+  C(g,0.02,0.02,0.006,M(0xaab2b9,{metalness:0.5}),0,WH-0.1105,0,16);
+  tag(g,'ceiling');
+}
+[3.0,9.0].forEach(function(x){[D*0.25,D*0.75].forEach(function(z){ceilSpk(x,z);});});
+
+/* ceiling microphone lies on the teacher desk */
+var mic=new T.Group();mic.position.set(10.85,0.75,4.25);scene.add(mic);
+B(mic,0.59,0.044,0.59,M(0xf2f4f5,{roughness:0.85}),0,0.022,0);
+C(mic,0.2035,0.2035,0.05,M(0x2f353b,{roughness:0.5}),0,0.025,0,48);
+C(mic,0.17,0.17,0.004,M(0x454d55,{roughness:0.6}),0,0.051,0,48);
+var hole=M(0x14181c),capsules=[[0,0]],ci;
+for(ci=0;ci<6;ci++)capsules.push([Math.cos(ci*Math.PI/3)*0.07,Math.sin(ci*Math.PI/3)*0.07]);
+for(ci=0;ci<8;ci++)capsules.push([Math.cos(ci*Math.PI/4+0.2)*0.13,Math.sin(ci*Math.PI/4+0.2)*0.13]);
+capsules.forEach(function(q){C(mic,0.011,0.011,0.003,hole,q[0],0.0525,q[1],12);});
+C(mic,0.02,0.02,0.004,basic(0x4dd0ff),0.175*0.7,0.054,0.175*0.7,16);
+tag(mic,'mic');
+
+/* PTZ cameras on wall brackets: one over the panel faces the class, one over the window faces the panel */
+function ptz(x,y,z,ry){
+  var g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
+  var blk=M(0x15191d,{roughness:0.4});
+  var brk2=M(0x8f9aa4,{metalness:0.5,roughness:0.35});
+  B(g,0.11,0.11,0.014,brk2,0,0,0.007);
+  B(g,0.035,0.035,0.1,brk2,0,0,0.06);
+  var head=new T.Group();head.position.set(0,-0.02,0.11);head.rotation.x=0.18;g.add(head);
+  B(head,0.17,0.12,0.13,blk,0,0,0.065);
+  var lens=C(head,0.04,0.04,0.02,M(0x0b0e12,{roughness:0.3}),0,0,0.14,32);lens.rotation.x=Math.PI/2;
+  var glass=C(head,0.028,0.028,0.004,M(0x1a3a66,{roughness:0.1,metalness:0.6}),0,0,0.152,32);glass.rotation.x=Math.PI/2;
+  B(head,0.01,0.01,0.004,basic(0xff3b30),0.065,0.04,0.132);
+  tag(g,'camera');
+}
+ptz(0,2.4,3.72,Math.PI/2);
+ptz(W,2.55,3.76,-Math.PI/2);
+
+/* cables: raceway on the walls at mid-height, floor duct under the middle row */
+var rcM=new T.MeshStandardMaterial({color:0xf4f6f7,roughness:0.5,metalness:0}),rcH=0.07,rcY=0.85;
+function rc(g,w,h,d,x,y,z){var m=B(g,w,h,d,rcM,x,y,z);tag(m,'cables');return m;}
+rc(walls.north,W,rcH,0.025,W/2,rcY,0.0125);
+rc(walls.south,W,rcH,0.025,W/2,rcY,D-0.0125);
+rc(walls.west,0.025,rcH,5.8,0.0125,rcY,2.9);
+rc(walls.east,0.025,rcH,2.45,W-0.0125,rcY,1.225);
+rc(walls.east,0.025,rcH,D-5.1,W-0.0125,rcY,(5.1+D)/2);
+var fdM=M(0x5a6570,{roughness:0.7}),fdS=M(0xf2b705,{roughness:0.6}),cabM=M(0x1b1f24,{roughness:0.8});
+var fl=new T.Group();scene.add(fl);
+B(fl,10.4,0.03,0.12,fdM,5.65,0.015,3.3);
+B(fl,10.4,0.004,0.05,fdS,5.65,0.032,3.3);
+[4.34,5.84,7.34,8.84,10.85].forEach(function(x){C(fl,0.012,0.012,0.68,cabM,x,0.37,3.3,10);});
+tag(fl,'cables');
+
+
+/* ---------- selection / highlight ---------- */
+var INFO={
+  board:['Інтерактивна панель 75"','Панель на пересувній стійці біля лівої стіни.'],
+  laptop:['Ноутбук Acer TravelMate','Ноутбук на столі викладача біля вікна.'],
+  matrix:['Матричний комутатор 4×4','Комутатор HDMI на нижньому лівому столі, поруч з підсилювачем.'],
+  camera:['Камери PTZ','Дві поворотні камери на настінних кронштейнах: одна на лівій стіні над панеллю знімає клас, друга над вікном знімає викладача та панель.'],
+  capture:['Пристрій захвату HDMI–USB','Невеликий блок на столі принтера, поруч із 3D-сканером.'],
+  amp:['Підсилювач','Блок у стійці на нижньому лівому столі.'],
+  ceiling:['Гучномовці для стелі','Чотири гучномовці LBC 3090/31 розташовані під стелею за схемою 2 × 2.'],
+  mic:['Мікрофонна система Sennheiser TeamConnect Ceiling','Стельовий мікрофон у плитці лежить на столі викладача.'],
+  admin:['Адмін-комп’ютер','Адмінський комп’ютер з монітором біля нижньої стіни, посередині.'],
+  monitor40:['Монітор 40" і стелеве кріплення','Монітор 21:9 висить у правому нижньому куті на стелевому кріпленні.'],
+  cables:['Кабелі ШВВП та S-FTP','Кабель-канал іде по стінах трохи нижче екранів моніторів (крім вікна й дверей) і по підлозі посеред кімнати під столами середнього ряду. Звідти кабелі підіймаються до столів, панелі й столу викладача.'],
+  printing:['3D-принтер Bambu Lab X1 Carbon','Закритий 3D-принтер на нижньому правому столі.'],
+  scanner3d:['3D-сканер Lynx','Ручний 3D-сканер на стійці та поворотний столик праворуч від книжкового сканера.'],
+  tablets:['Графічні планшети VEIKK A30','Планшети на 11 робочих місцях, до кожного додана ручка.'],
+  workstation:['Комп’ютер, монітор 27", клавіатура, миша','11 робочих місць: 7 у верхньому ряду і 4 в середньому. На кожному комп’ютер, монітор, клавіатура й миша.'],
+  wifiaudio:['Wifi аудіо система','Велика колонка в нижньому лівому кутку.'],
+  scanner:['Книжковий сканер A3','Безконтактний сканер на нижньому правому столі, праворуч від 3D-принтера.']
+};
+var active=null;
+var items=Array.prototype.slice.call(document.querySelectorAll('.item'));
+function setEm(cat,on,k){
+  (byCat[cat]||[]).forEach(function(m){
+    var mt=m.material;if(!mt.isMeshStandardMaterial)return;
+    if(!mt.userData.b)mt.userData.b={c:mt.emissive.clone(),i:mt.emissiveIntensity};
+    if(on){mt.emissive.copy(ACC);mt.emissiveIntensity=k;}
+    else{mt.emissive.copy(mt.userData.b.c);mt.emissiveIntensity=mt.userData.b.i;}
+  });
+}
+function select(cat){
+  if(active)setEm(active,false,0);
+  active=cat;
+  items.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cat===cat?'true':'false');});
+  detail.textContent='';
+  var s=document.createElement('strong'),t=document.createTextNode('');
+  if(cat&&INFO[cat]){s.textContent=INFO[cat][0];t.nodeValue=INFO[cat][1];}
+  else{s.textContent='Оберіть позначення';t.nodeValue='Натисніть пункт легенди або предмет у моделі, щоб підсвітити його.';}
+  detail.appendChild(s);detail.appendChild(t);
+}
+items.forEach(function(b){b.addEventListener('click',function(){select(active===b.dataset.cat?null:b.dataset.cat);});});
+
+var legendCats={};items.forEach(function(b){legendCats[b.dataset.cat]=1;});
+var pickables=[];Object.keys(byCat).forEach(function(k){if(legendCats[k])pickables=pickables.concat(byCat[k]);});
+var ray=new T.Raycaster(),ndc=new T.Vector2(),down=null;
+canvas.addEventListener('pointerdown',function(e){down={x:e.clientX,y:e.clientY};});
+canvas.addEventListener('pointerup',function(e){
+  if(!down)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;
+  if(dx*dx+dy*dy>36)return;
+  var r=canvas.getBoundingClientRect();
+  ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc,camera);
+  var hit=ray.intersectObjects(pickables,false);
+  var cat=hit.length?hit[0].object.userData.cat:null;
+  select(cat&&cat!==active?cat:null);
+});
+
+/* ---------- camera views ---------- */
+var VIEWS={
+  iso:{p:[6.2,9.5,17],t:[6,0.3,3.4],fit:true},
+  top:{p:[6,17.5,3.66],t:[6,0,3.65],fit:true},
+  door:{p:[0.75,1.65,6.5],t:[7.5,0.9,3.2]},
+  window:{p:[11.4,2.0,0.9],t:[3.0,0.8,4.2]}
+};
+var tween=null,viewBtns=Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+function markView(v){viewBtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===v?'true':'false');});}
+function go(name,instant){
+  var v=VIEWS[name];if(!v)return;markView(name);
+  var t1=new T.Vector3(v.t[0],v.t[1],v.t[2]),p1=new T.Vector3(v.p[0],v.p[1],v.p[2]);
+  if(v.fit){var k=Math.max(1,1.4/camera.aspect);p1.sub(t1).multiplyScalar(k).add(t1);}
+  if(reduce||instant){camera.position.copy(p1);controls.target.copy(t1);controls.update();return;}
+  tween={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:p1,t1:t1};
+}
+viewBtns.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.view);});});
+controls.addEventListener('start',function(){tween=null;markView(null);});
+
+/* ---------- toggles ---------- */
+var showWalls=true;
+document.getElementById('optWalls').addEventListener('change',function(e){showWalls=e.target.checked;});
+
+/* ---------- theme ---------- */
+var floorTexCur=null;
+function applyTheme(){
+  var p=pal();
+  scene.background=new T.Color(css('--stage'));
+  if(floorTexCur)floorTexCur.dispose();
+  floorTexCur=floorTex(p);floorMat.map=floorTexCur;floorMat.needsUpdate=true;
+  wallMat.color.set(p.wall);capMat.color.set(p.cap);skirtMat.color.set(p.skirt);
+  ACC.set(css('--accent'));
+  hemi.intensity=isDark()?0.55:0.62;sun.intensity=isDark()?0.65:0.68;
+}
+applyTheme();
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+var mq=matchMedia('(prefers-color-scheme: dark)');
+if(mq.addEventListener)mq.addEventListener('change',applyTheme);
+
+/* ---------- resize & loop ---------- */
+function resize(){
+  var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+}
+resize();
+if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
+go('iso',true);
+
+var last=performance.now(),first=true,tmp=new T.Vector3();
+function ease(t){return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function frame(now){
+  requestAnimationFrame(frame);
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(tween){
+    tween.t=Math.min(1,tween.t+dt/1.0);var e=ease(tween.t);
+    camera.position.lerpVectors(tween.p0,tween.p1,e);controls.target.lerpVectors(tween.t0,tween.t1,e);
+    if(tween.t>=1)tween=null;
+  }
+  var tg=controls.target;tg.x=Math.max(-2,Math.min(W+2,tg.x));tg.z=Math.max(-2,Math.min(D+2,tg.z));tg.y=Math.max(0,Math.min(2.5,tg.y));
+  controls.update();
+  var c=camera.position,tgt={north:c.z<-0.1?0.06:1,south:c.z>D+0.1?0.06:1,west:c.x<-0.1?0.06:1,east:c.x>W+0.1?0.06:1};
+  Object.keys(walls).forEach(function(k){
+    var g=walls[k],t=showWalls?tgt[k]:0.06;
+    g.scale.y+=(t-g.scale.y)*(reduce?1:Math.min(1,dt*7));
+  });
+  if(active)setEm(active,true,reduce?0.45:0.38+0.22*Math.sin(now/260));
+  renderer.render(scene,camera);
+  if(first){first=false;loadEl.hidden=true;}
+}
+requestAnimationFrame(frame);
+}
+
+var fontsReady=(document.fonts&&document.fonts.load)
+  ?Promise.race([Promise.all([document.fonts.load('600 30px "IBM Plex Sans"'),document.fonts.load('700 30px "IBM Plex Sans"')]),new Promise(function(r){setTimeout(r,1500);})])
+  :Promise.resolve();
+fontsReady.then(build,build);
+})();
+</script>
+</body></html>
+
+</body></html>

@@ -325,6 +325,17 @@ const segments = computed(() => {
   border-radius: 0;
 }
 
+/* Інтерактивна сторінка з `public/embeds/` (3D/2D-модель): висота за вікном, не 16:9. */
+.news-article-md iframe[src^='/embeds/'] {
+  aspect-ratio: auto;
+  height: 780px;
+  max-height: 90vh;
+  min-height: 480px;
+  border: 1px solid theme('colors.border');
+  background: theme('colors.off-white');
+  border-radius: 0;
+}
+
 /* A document from our own file library — PDFs read as portrait, not widescreen. */
 .news-article-md iframe[src*='/assets/'] {
   aspect-ratio: 3 / 4;

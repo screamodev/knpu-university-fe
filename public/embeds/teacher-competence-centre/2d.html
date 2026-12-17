@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>План аудиторії 2D</title>
+<meta name="claude:search" content="Двовимірний план навчальної аудиторії «Центр розвитку компетентностей», вигляд зверху: ряди парт з комп’ютерами, стіл викладача біля вікна, інтерактивна панель, камери, 3D-принтер, сканери, кабель-канали. Умовні позначення внизу містять лише обладнання з переліку, клік по пункту підсвічує предмети на плані. Схожий на креслення розстановки класу на сітці.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: аркуш креслення. Заголовок, план на всю ширину, нижче умовні позначення колонками, як на початковому плані. */
+:root{
+  --bg:#eceff2; --sheet:#f8f9fa; --fg:#18212a; --muted:#566471; --line:#c6cfd7;
+  --accent:#d4521a; --floor:#f4f7f9; --grid:#d3dce4; --wall:#6f7a84;
+  --wood:#e6b377; --wood-s:#b98745; --bench:#f2d3a6; --eqs:rgba(10,20,30,.42);
+  --glass:#4aa8e8; --screen:#9bd0ff; --white:#ffffff;
+  --f-sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1418; --sheet:#171d23; --fg:#e7ecf0; --muted:#95a3af; --line:#2b353e;
+    --accent:#ff8a4c; --floor:#1f2830; --grid:#2e3a45; --wall:#59646e;
+    --wood:#a97c47; --wood-s:#7c5a33; --bench:#8a6c47; --eqs:rgba(255,255,255,.4);
+    --glass:#3b8fd0; --screen:#4f86bd; --white:#dfe6ec; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1418; --sheet:#171d23; --fg:#e7ecf0; --muted:#95a3af; --line:#2b353e;
+  --accent:#ff8a4c; --floor:#1f2830; --grid:#2e3a45; --wall:#59646e;
+  --wood:#a97c47; --wood-s:#7c5a33; --bench:#8a6c47; --eqs:rgba(255,255,255,.4);
+  --glass:#3b8fd0; --screen:#4f86bd; --white:#dfe6ec; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 var(--f-sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:16px 28px;
+}
+.sheet{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:14px}
+.head{display:flex; justify-content:space-between; align-items:flex-end; gap:8px 24px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--line)}
+.kicker{margin:0 0 4px; font:500 11px/1.2 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}
+h1{margin:0; font-size:clamp(18px,2.8vw,28px); line-height:1.15; font-weight:700; letter-spacing:.01em; text-transform:uppercase; text-wrap:balance}
+.note{margin:0; font:400 12px/1.3 var(--f-mono); color:var(--muted)}
+.plan-wrap{background:var(--sheet); border:1px solid var(--line); border-radius:6px; overflow-x:auto; position:relative}
+#plan{display:block; width:100%; min-width:760px; height:auto}
+.bar{position:absolute; top:10px; left:10px; z-index:2; display:flex; gap:14px; padding:6px 12px; background:var(--sheet); border:1px solid var(--line); border-radius:6px; font-size:12.5px}
+.bar label{display:flex; align-items:center; gap:7px; cursor:pointer; color:var(--muted)}
+.bar input{accent-color:var(--accent); margin:0; width:15px; height:15px}
+.legend{background:var(--sheet); border:1px solid var(--line); border-radius:6px; padding:14px 16px; display:flex; flex-direction:column; gap:10px}
+.legend h2{margin:0; font:500 11px/1.2 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.lg{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:2px 14px}
+button{font:inherit; color:inherit}
+.item{width:100%; display:flex; align-items:center; gap:10px; text-align:left; padding:6px 8px; border:0; border-radius:4px; background:transparent; cursor:pointer; line-height:1.3}
+.item:hover{background:var(--bg)}
+.item[aria-pressed="true"]{background:var(--bg); box-shadow:inset 0 0 0 1px var(--accent)}
+.item small{display:block; color:var(--muted); font-size:11.5px}
+.sw{flex:none; width:18px; height:18px; border-radius:3px; background:var(--c); border:1px solid rgba(0,0,0,.25)}
+.sw.round{border-radius:50%}
+.detail{border-top:1px solid var(--line); padding-top:10px; color:var(--muted); font-size:13px; min-height:3.4em}
+.detail strong{display:block; color:var(--fg); font-weight:600; margin-bottom:2px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* plan drawing (units are metres) */
+#plan text{font-family:var(--f-sans); fill:var(--fg)}
+.floor{fill:var(--floor)}
+.gl{fill:none; stroke:var(--grid); stroke-width:.012}
+.wall{fill:var(--wall)}
+.wood{fill:var(--wood); stroke:var(--wood-s); stroke-width:.014}
+.bench{fill:var(--bench); stroke:var(--wood-s); stroke-width:.012}
+.divider{stroke:var(--wood-s); stroke-width:.012; fill:none}
+.glass{fill:var(--glass); stroke:var(--white); stroke-width:.03}
+.frame{stroke:var(--white); stroke-width:.04; fill:none}
+.sill{fill:var(--white); stroke:var(--wall); stroke-width:.01}
+.door{stroke:#a87b4f; stroke-width:.05; stroke-linecap:round; fill:none}
+.arc{stroke:var(--muted); stroke-width:.014; stroke-dasharray:.06 .05; fill:none}
+.eq{fill:var(--c); stroke:var(--eqs); stroke-width:.012}
+.soft{fill-opacity:.55}
+.in{fill:none; stroke:var(--eqs); stroke-width:.01}
+.wh{fill:var(--white); stroke:var(--eqs); stroke-width:.008}
+.scr{fill:var(--screen); stroke:none}
+.pen{stroke:#f4f6f8; stroke-width:.02; stroke-linecap:round; fill:none}
+.pentip{stroke:#14181c; stroke-width:.02; stroke-linecap:round; fill:none}
+.led{fill:#4dd0ff; stroke:none}
+.led2{fill:#ffb347; stroke:none}
+.ce{fill:var(--c); fill-opacity:.35; stroke:var(--eqs); stroke-width:.014; stroke-dasharray:.07 .05}
+.ce2{fill:var(--c); fill-opacity:.7; stroke:var(--eqs); stroke-width:.012}
+.cab{fill:none; stroke:var(--c); stroke-width:.06; stroke-linecap:round}
+.cab.floorduct{stroke-width:.05; stroke-dasharray:.14 .08}
+.riser{fill:var(--c); stroke:var(--eqs); stroke-width:.012}
+.fov{fill:var(--accent); fill-opacity:.1; stroke:var(--accent); stroke-width:.02; stroke-dasharray:.1 .08; display:none; pointer-events:none}
+.banner{fill:#2a5db0; stroke:var(--eqs); stroke-width:.01}
+.lbl{font-size:.24px; font-weight:500}
+.scale{stroke:var(--fg); stroke-width:.025; fill:none}
+.L{transition:opacity .15s}
+.L[data-click="1"]{cursor:pointer}
+#plan.has-hl .L:not(.hl){opacity:.3}
+#plan.has-hl .base{opacity:.55}
+.L.hl .eq,.L.hl .ce,.L.hl .ce2,.L.hl .riser{stroke:var(--accent); stroke-width:.045}
+.L.hl .cab{stroke:var(--accent)}
+.L.hl .fov{display:block}
+#plan.nocables [data-cat="cables"]{display:none}
+@media (prefers-reduced-motion:reduce){.L{transition:none}}
+@media (max-width:640px){.bar{position:static; border:0; border-bottom:1px solid var(--line); border-radius:0}}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="head">
+    <div>
+      <p class="kicker">2D-план за 3D-моделлю</p>
+      <h1>План аудиторії: Центр розвитку компетентностей</h1>
+    </div>
+    <p class="note">Вигляд зверху · масштаб умовний</p>
+  </header>
+  <div class="plan-wrap">
+    <div class="bar"><label for="optCables"><input type="checkbox" id="optCables" checked>Кабелі</label></div>
+    <svg id="plan" viewBox="-1.7 -0.45 14.9 8.7" role="img" aria-label="План аудиторії зверху: два ряди парт з комп’ютерами, стіл викладача біля вікна, інтерактивна панель, камери, 3D-принтер, сканери та кабель-канали"></svg>
+  </div>
+  <section class="legend" aria-label="Умовні позначення">
+    <h2>Умовні позначення</h2>
+    <ul class="lg" id="lg"></ul>
+    <div class="detail" id="detail" aria-live="polite"><strong>Оберіть позначення</strong>Натисніть пункт легенди або предмет на плані, щоб підсвітити його.</div>
+  </section>
+</main>
+<script>
+(function(){
+'use strict';
+var COLOR={board:'#20262c',laptop:'#9aa3ab',matrix:'#1b2127',camera:'#2b333b',capture:'#3a424a',amp:'#242c33',ceiling:'#aab2b9',mic:'#2f353b',admin:'#1f7a4d',monitor40:'#2b3a55',cables:'#f2b705',printing:'#e8641b',scanner3d:'#d9dde1',tablets:'#3b4652',workstation:'#4a7fb5',wifiaudio:'#15191d',scanner:'#8fa3b5'};
+var ORDER=[
+ ['board','Інтерактивна панель 75"','на пересувній стійці',''],
+ ['laptop','Ноутбук Acer TravelMate','',''],
+ ['matrix','Матричний комутатор 4×4','',''],
+ ['camera','Камери PTZ','2 шт. на стінах','round'],
+ ['capture','Пристрій захвату HDMI–USB','поруч із 3D-сканером',''],
+ ['amp','Підсилювач','',''],
+ ['ceiling','Гучномовці для стелі','4 шт., показані пунктиром','round'],
+ ['mic','Мікрофонна система Sennheiser','','round'],
+ ['admin','Адмін-комп’ютер','біля нижньої стіни',''],
+ ['monitor40','Монітор 40" і стелеве кріплення','',''],
+ ['cables','Кабелі ШВВП та S-FTP','по стінах і під столами',''],
+ ['printing','3D-принтер Bambu Lab','','round'],
+ ['scanner3d','3D-сканер Lynx','','round'],
+ ['tablets','Графічні планшети VEIKK A30','',''],
+ ['workstation','Комп’ютер, монітор 27", клавіатура, миша','11 робочих місць',''],
+ ['wifiaudio','Wifi аудіо система','',''],
+ ['scanner','Книжковий сканер A3','','']
+];
+var INFO={
+  board:['Інтерактивна панель 75"','Панель на пересувній стійці біля лівої стіни.'],
+  laptop:['Ноутбук Acer TravelMate','Ноутбук на столі викладача біля вікна.'],
+  matrix:['Матричний комутатор 4×4','Комутатор HDMI на нижньому лівому столі, поруч з підсилювачем.'],
+  camera:['Камери PTZ','Дві поворотні камери на настінних кронштейнах: одна на лівій стіні над панеллю знімає клас, друга над вікном знімає викладача та панель. Кут огляду показано при виборі.'],
+  capture:['Пристрій захвату HDMI–USB','Невеликий блок на столі принтера, поруч із 3D-сканером.'],
+  amp:['Підсилювач','Блок у стійці на нижньому лівому столі.'],
+  ceiling:['Гучномовці для стелі','Чотири гучномовці LBC 3090/31 під стелею за схемою 2 × 2. На плані вони показані пунктиром.'],
+  mic:['Мікрофонна система Sennheiser TeamConnect Ceiling','Стельовий мікрофон у білій плитці лежить на столі викладача.'],
+  admin:['Адмін-комп’ютер','Адмінський комп’ютер з монітором біля нижньої стіни, посередині.'],
+  monitor40:['Монітор 40" і стелеве кріплення','Монітор 21:9 висить у правому нижньому куті на стелевому кріпленні. Пунктирне коло показує пластину кріплення на стелі.'],
+  cables:['Кабелі ШВВП та S-FTP','Кабель-канал іде по стінах трохи нижче екранів моніторів (крім вікна й дверей) і по підлозі посеред кімнати під столами середнього ряду. Пунктир показує канал під столами, кружки позначають підйоми кабелів до столів.'],
+  printing:['3D-принтер Bambu Lab X1 Carbon','Закритий 3D-принтер на нижньому правому столі.'],
+  scanner3d:['3D-сканер Lynx','Ручний 3D-сканер на стійці та поворотний столик праворуч від книжкового сканера.'],
+  tablets:['Графічні планшети VEIKK A30','Планшети на 11 робочих місцях, до кожного додана ручка.'],
+  workstation:['Комп’ютер, монітор 27", клавіатура, миша','11 робочих місць: 7 у верхньому ряду і 4 в середньому. На кожному комп’ютер, монітор, клавіатура й миша.'],
+  wifiaudio:['Wifi аудіо система','Велика колонка в нижньому лівому кутку.'],
+  scanner:['Книжковий сканер A3','Безконтактний сканер на нижньому правому столі, праворуч від 3D-принтера.']
+};
+
+/* ---------- drawing helpers (metres) ---------- */
+function f(n){return Math.round(n*1000)/1000;}
+function R(x,y,w,h,c,rx){return '<rect x="'+f(x)+'" y="'+f(y)+'" width="'+f(w)+'" height="'+f(h)+'" class="'+c+'"'+(rx?' rx="'+rx+'"':'')+'/>';}
+function RC(cx,cy,w,h,c,rx){return R(cx-w/2,cy-h/2,w,h,c,rx);}
+function CI(cx,cy,r,c){return '<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(r)+'" class="'+c+'"/>';}
+function LN(x1,y1,x2,y2,c){return '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" class="'+c+'"/>';}
+function PA(d,c){return '<path d="'+d+'" class="'+c+'"/>';}
+function ROT(a,cx,cy,s){return '<g transform="rotate('+a+' '+f(cx)+' '+f(cy)+')">'+s+'</g>';}
+function G(cat,s,cls){var col=COLOR[cat];return '<g class="L'+(cls?' '+cls:'')+'" data-cat="'+cat+'"'+(col?' style="--c:'+col+'"':'')+'>'+s+'</g>';}
+
+var W=12,D=7.3,T=0.22;
+var o=[];
+o.push('<defs><pattern id="grid" width="0.5" height="0.5" patternUnits="userSpaceOnUse"><path d="M0.5 0H0V0.5" class="gl"/></pattern></defs>');
+
+/* floor, walls, window, door */
+var st=[];
+st.push(R(0,0,W,D,'floor'));
+st.push('<rect x="0" y="0" width="'+W+'" height="'+D+'" fill="url(#grid)"/>');
+st.push(R(-T,-T,W+2*T,T,'wall'));
+st.push(R(-T,D,W+2*T,T,'wall'));
+st.push(R(-T,0,T,5.95,'wall'));
+st.push(R(-T,6.75,T,D-6.75,'wall'));
+st.push(R(W,0,T,2.57,'wall'));
+st.push(R(W,4.95,T,D-4.95,'wall'));
+st.push(R(W+0.03,2.57,0.16,2.38,'glass'));
+st.push(R(W+0.03,2.57,0.16,2.38,'frame'));
+st.push(LN(W+0.11,2.57,W+0.11,4.95,'frame'));
+st.push(LN(W+0.03,3.76,W+0.19,3.76,'frame'));
+st.push(R(W-0.1,2.53,0.1,2.46,'sill'));
+st.push(PA('M -0.8 6.75 A 0.8 0.8 0 0 1 0 5.95','arc'));
+st.push(LN(0,6.75,-0.8,6.75,'door'));
+st.push('<text class="lbl" x="-1.05" y="6.5" text-anchor="end">Вхід</text>');
+st.push('<text class="lbl" x="'+(W+0.5)+'" y="3.82">Вікно</text>');
+o.push('<g class="static">'+st.join('')+'</g>');
+
+/* furniture */
+var desks=[],benches=[],wsEq=[],wsTab=[],i,cx;
+function station(cx,cz,w){
+  desks.push(RC(cx,cz,w,0.72,'wood',0.02));
+  wsEq.push(RC(cx-(w/2-0.3),cz-0.08,0.2,0.42,'eq',0.01));
+  wsEq.push(RC(cx,cz-0.17,0.22,0.16,'eq soft',0.01));
+  wsEq.push(RC(cx,cz-0.2,0.58,0.04,'eq'));
+  wsEq.push(R(cx-0.27,cz-0.188,0.54,0.012,'scr'));
+  wsEq.push(RC(cx,cz+0.13,0.44,0.15,'eq soft',0.015));
+  wsEq.push(RC(cx+0.265,cz+0.14,0.06,0.1,'eq soft',0.03));
+  var tx=cx+(w/2-0.27),tz=cz+0.12;
+  wsTab.push(ROT(-8.6,tx,tz,RC(tx,tz,0.24,0.17,'eq',0.01)+RC(tx,tz,0.21,0.145,'scr')+LN(tx-0.07,tz+0.035,tx+0.06,tz-0.03,'pen')+LN(tx+0.06,tz-0.03,tx+0.083,tz-0.042,'pentip')));
+}
+for(i=0;i<7;i++){cx=1.478+1.37*(i+0.5);station(cx,0.79,1.37);benches.push(RC(cx,1.47,1.25,0.34,'bench',0.02));}
+for(i=0;i<4;i++){cx=3.59+1.5*(i+0.5);station(cx,3.3,1.5);benches.push(RC(cx,3.99,1.38,0.34,'bench',0.02));}
+desks.push(RC(4.49,6.76,1.72,0.72,'wood',0.02));
+desks.push(RC(6.39,6.76,1.69,0.72,'wood',0.02));
+desks.push(RC(8.51,6.76,2.19,0.72,'wood',0.02));
+benches.push(RC(4.51,6.22,1.65,0.34,'bench',0.02));
+benches.push(RC(6.39,6.22,1.55,0.34,'bench',0.02));
+benches.push(RC(8.42,6.22,2.0,0.34,'bench',0.02));
+desks.push(RC(10.85,3.76,0.73,1.84,'wood',0.02));
+desks.push(LN(10.485,3.76,11.215,3.76,'divider'));
+benches.push(RC(11.5,3.76,0.34,1.7,'bench',0.02));
+o.push(G('desks',desks.join(''),'base'));
+o.push(G('benches',benches.join(''),'base'));
+
+/* roll-up banner (not in the equipment list) */
+o.push(G('banner',ROT(-64.2,0.85,1.72,RC(0.85,1.72,0.9,0.14,'banner',0.02)),'base'));
+
+/* equipment */
+o.push(G('workstation',wsEq.join('')));
+o.push(G('tablets',wsTab.join('')));
+
+/* admin place (bottom row, facing the room) */
+var ax=6.39,az=6.76,adm=[];
+adm.push(RC(ax-0.545,az+0.08,0.2,0.42,'eq',0.01));
+adm.push(RC(ax,az+0.17,0.22,0.16,'eq soft',0.01));
+adm.push(RC(ax,az+0.2,0.7,0.04,'eq'));
+adm.push(R(ax-0.34,az+0.176,0.68,0.012,'scr'));
+adm.push(RC(ax,az-0.13,0.44,0.15,'eq soft',0.015));
+adm.push(RC(ax+0.3,az-0.14,0.06,0.1,'eq soft',0.03));
+o.push(G('admin',adm.join('')));
+
+/* teacher place: laptop and microphone */
+o.push(G('laptop',RC(10.98,3.2,0.22,0.32,'eq soft',0.015)+RC(10.87,3.2,0.03,0.32,'eq')));
+var mic=[RC(10.85,4.25,0.59,0.59,'wh',0.01),CI(10.85,4.25,0.2035,'eq'),CI(10.85,4.25,0.17,'in'),CI(10.85,4.25,0.02,'led')],k;
+for(k=0;k<6;k++)mic.push(CI(10.85+Math.cos(k*Math.PI/3)*0.07,4.25+Math.sin(k*Math.PI/3)*0.07,0.011,'in'));
+for(k=0;k<8;k++)mic.push(CI(10.85+Math.cos(k*Math.PI/4+0.2)*0.13,4.25+Math.sin(k*Math.PI/4+0.2)*0.13,0.011,'in'));
+o.push(G('mic',mic.join('')));
+
+/* interactive panel on a mobile stand */
+o.push(G('board',R(0.585,2.87,0.07,1.7,'eq')+R(0.655,2.9,0.015,1.64,'scr')+R(0.5,3.07,0.8,0.06,'eq soft')+R(0.5,4.31,0.8,0.06,'eq soft')+RC(0.56,3.1,0.06,0.06,'eq')+RC(0.56,4.34,0.06,0.06,'eq')));
+
+/* bottom wall: Wifi audio, amplifier, matrix switcher */
+o.push(G('wifiaudio',RC(3.19,6.73,0.42,0.4,'eq',0.03)+CI(3.19,6.73,0.12,'in')+CI(3.19,6.73,0.03,'in')));
+o.push(G('amp',RC(4.49,6.76,0.5,0.34,'eq',0.02)+R(4.4,6.62,0.2,0.012,'led')+CI(4.72,6.7,0.014,'wh')+CI(4.67,6.7,0.014,'wh')+CI(4.62,6.7,0.014,'wh')));
+var mx=RC(5.0,6.76,0.4,0.22,'eq',0.012),m;
+for(m=0;m<4;m++){mx+=RC(5.14-m*0.045,6.655,0.03,0.012,'led')+RC(4.97-m*0.045,6.655,0.03,0.012,'led2');}
+o.push(G('matrix',mx));
+
+/* bottom right table: 3D printer, book scanner, capture device, 3D scanner */
+o.push(G('printing',RC(7.84,6.65,0.54,0.52,'eq',0.03)+RC(7.84,6.65,0.4,0.4,'in',0.02)+CI(7.79,6.65,0.045,'wh')));
+o.push(G('scanner',RC(8.62,6.74,0.5,0.36,'eq soft',0.02)+RC(8.505,6.74,0.23,0.31,'wh')+RC(8.735,6.74,0.23,0.31,'wh')+R(8.59,6.68,0.06,0.3,'eq')+RC(8.62,6.69,0.16,0.08,'eq',0.01)));
+o.push(G('capture',RC(8.98,6.55,0.1,0.065,'eq',0.01)+RC(8.96,6.545,0.03,0.012,'led')));
+o.push(G('scanner3d',CI(9.3,6.68,0.2,'eq soft')+CI(9.3,6.68,0.15,'in')+CI(9.3,6.68,0.045,'eq')+RC(9.3,6.97,0.16,0.12,'eq',0.01)+RC(9.3,6.92,0.07,0.17,'eq',0.01)));
+
+/* cameras on wall brackets with their field of view */
+o.push(G('camera',
+  PA('M 0.27 3.72 L 4.5 0.76 L 4.5 6.68 Z','fov')+RC(0.0075,3.72,0.015,0.11,'eq')+R(0.015,3.7,0.1,0.035,'eq')+RC(0.18,3.72,0.15,0.13,'eq',0.012)+R(0.245,3.685,0.03,0.07,'scr')+
+  PA('M 11.73 3.76 L 7.5 0.8 L 7.5 6.72 Z','fov')+RC(W-0.0075,3.76,0.015,0.11,'eq')+R(W-0.115,3.742,0.1,0.035,'eq')+RC(W-0.18,3.76,0.15,0.13,'eq',0.012)+R(W-0.275,3.725,0.03,0.07,'scr')));
+
+/* ceiling speakers (dashed: they are under the ceiling) */
+var sp=[],sx,sz;
+[3.0,9.0].forEach(function(x){[D*0.25,D*0.75].forEach(function(z){sp.push(R(x-0.3,z-0.3,0.6,0.6,'ce')+CI(x,z,0.105,'ce2')+CI(x,z,0.04,'in'));});});
+o.push(G('ceiling',sp.join('')));
+
+/* 40" monitor hanging across the bottom right corner */
+var mcx=W-0.52,mcy=D-0.52;
+o.push(G('monitor40',CI(W-0.414,D-0.414,0.08,'ce')+ROT(135,mcx,mcy,RC(mcx,mcy,0.94,0.05,'eq')+R(mcx-0.47,mcy+0.012,0.94,0.014,'scr'))+CI(W-0.414,D-0.414,0.025,'eq')));
+
+/* cables: wall raceway at mid-height, floor duct under the middle row */
+var cab=PA('M 0 0.04 H '+W,'cab')+PA('M 0 '+(D-0.04)+' H '+W,'cab')+PA('M 0.04 0 V 5.8','cab')+PA('M '+(W-0.04)+' 0 V 2.45','cab')+PA('M '+(W-0.04)+' 5.1 V '+D,'cab');
+cab+=PA('M 0.45 3.3 H 10.85','cab floorduct');
+[4.34,5.84,7.34,8.84,10.85].forEach(function(x){cab+=CI(x,3.3,0.06,'riser');});
+o.push(G('cables',cab));
+
+/* scale bar */
+o.push('<g class="static"><path d="M0 7.95 H1 M0 7.87 V8.03 M1 7.87 V8.03" class="scale"/><text class="lbl" x="1.15" y="8.02">1 м</text></g>');
+
+var svg=document.getElementById('plan');
+svg.innerHTML=o.join('');
+
+/* ---------- legend + selection ---------- */
+var lg=document.getElementById('lg'),detail=document.getElementById('detail'),active=null,legendCats={};
+ORDER.forEach(function(it){
+  legendCats[it[0]]=1;
+  var li=document.createElement('li'),b=document.createElement('button');
+  b.type='button';b.className='item';b.dataset.cat=it[0];b.setAttribute('aria-pressed','false');
+  var sw=document.createElement('i');sw.className='sw'+(it[3]?' '+it[3]:'');sw.style.setProperty('--c',COLOR[it[0]]);
+  var sp=document.createElement('span');sp.textContent=it[1];
+  if(it[2]){var sm=document.createElement('small');sm.textContent=it[2];sp.appendChild(sm);}
+  b.appendChild(sw);b.appendChild(sp);li.appendChild(b);lg.appendChild(li);
+});
+var items=Array.prototype.slice.call(lg.querySelectorAll('.item'));
+Array.prototype.forEach.call(svg.querySelectorAll('g.L'),function(g){if(legendCats[g.dataset.cat])g.setAttribute('data-click','1');});
+function select(cat){
+  active=cat;
+  svg.classList.toggle('has-hl',!!cat);
+  Array.prototype.forEach.call(svg.querySelectorAll('g.L'),function(g){g.classList.toggle('hl',!!cat&&g.dataset.cat===cat);});
+  items.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cat===cat?'true':'false');});
+  detail.textContent='';
+  var s=document.createElement('strong'),t=document.createTextNode('');
+  if(cat&&INFO[cat]){s.textContent=INFO[cat][0];t.nodeValue=INFO[cat][1];}
+  else{s.textContent='Оберіть позначення';t.nodeValue='Натисніть пункт легенди або предмет на плані, щоб підсвітити його.';}
+  detail.appendChild(s);detail.appendChild(t);
+}
+items.forEach(function(b){b.addEventListener('click',function(){select(active===b.dataset.cat?null:b.dataset.cat);});});
+svg.addEventListener('click',function(e){
+  var g=e.target.closest&&e.target.closest('g.L[data-click="1"]');
+  select(g&&g.dataset.cat!==active?g.dataset.cat:null);
+});
+document.getElementById('optCables').addEventListener('change',function(e){svg.classList.toggle('nocables',!e.target.checked);});
+})();
+</script>
+</body></html>

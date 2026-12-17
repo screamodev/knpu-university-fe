@@ -1234,7 +1234,8 @@
       "regulations",
       "education",
       "announcements",
-      "events"
+      "events",
+      "video-presentation"
     ],
     "contacts": {
       "dean": "Пономарьова Наталія Олександрівна",
@@ -1264,6 +1265,10 @@
       "events": {
         "uk": "Анонси подій",
         "en": "Event announcements"
+      },
+      "video-presentation": {
+        "uk": "Відеопрезентація",
+        "en": "Video presentation"
       }
     },
     "hideAnnouncements": true,
@@ -1272,7 +1277,8 @@
       "regulations",
       "education",
       "announcements",
-      "events"
+      "events",
+      "video-presentation"
     ]
   },
   "mental-health-centre": {

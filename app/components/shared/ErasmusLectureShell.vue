@@ -39,10 +39,10 @@ useHead({
       <SharedStaticPageBody :slug="slug" />
 
       <NuxtLink
-        :to="localePath('/university/erasmus')"
+        :to="localePath({ path: '/science/grants', query: { tab: 'projects' } })"
         class="mt-12 inline-flex items-center gap-2 text-navy font-medium hover:underline"
       >
-        ← {{ t('university.erasmus.backToErasmus') }}
+        ← {{ t('university.erasmus.backToGrants') }}
       </NuxtLink>
     </div>
   </div>

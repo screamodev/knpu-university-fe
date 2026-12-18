@@ -1088,12 +1088,18 @@
           }
         }
       },
-      "backToErasmus": "Back to Erasmus+"
+      "backToGrants": "Back to Grants and project activities"
     },
     "harmony": {
       "tag": "Project",
       "title": "HARMONY",
-      "subtitle": "Erasmus+ CBHE project: modernising music education in Ukrainian higher education institutions, 36 months."
+      "subtitle": "Erasmus+ CBHE project: modernising music education in Ukrainian higher education institutions, 36 months.",
+      "tabs": {
+        "home": "Home",
+        "team": "Project team",
+        "documents": "Project documentation",
+        "news": "Project news"
+      }
     },
     "inclusive": {
       "tag": "Governance",

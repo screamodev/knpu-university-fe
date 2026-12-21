@@ -246,6 +246,12 @@ const segments = computed(() => {
  * `class="diagram"` in the migrated body opts out of the cap and fills 90% of the column; the
  * link around it opens the file at full size.
  */
+/* Крупні кадри каруселі (`carousel-fit`): на всю комірку, без обмеження висоти в 22rem. */
+.news-article-md img.carousel-fit {
+  width: 100%;
+  max-height: none;
+}
+
 .news-article-md img.diagram {
   width: 90%;
   max-height: none;

@@ -3,6 +3,7 @@ export interface CarouselImage {
   src: string
   alt: string
   key?: string
+  fit?: boolean
 }
 
 const props = defineProps<{
@@ -16,6 +17,9 @@ const { t } = useSafeI18nWithRouter()
 const activeIndex = ref(0)
 
 const hasMultiple = computed(() => props.images.length > 1)
+
+/** Фото «до/після» Центру компетентностей (правка 21.12): крупніші й без кадрування. */
+const fit = computed(() => props.images.some(image => image.fit))
 
 watch(
   () => props.images.length,
@@ -103,12 +107,14 @@ function onKeydown(event: KeyboardEvent): void {
         <figure
           v-for="(image, index) in images"
           :key="image.key ?? `${image.src}-${index}`"
-          class="snap-start shrink-0 basis-full sm:basis-1/2 lg:basis-1/3"
+          class="snap-start shrink-0 basis-full"
+          :class="fit ? 'sm:basis-[calc(50%-0.375rem)]' : 'sm:basis-1/2 lg:basis-1/3'"
         >
           <img
             :src="image.src"
             :alt="image.alt"
-            class="w-full h-72 sm:h-80 lg:h-[28rem] object-cover rounded-12"
+            class="w-full rounded-12"
+            :class="fit ? 'carousel-fit aspect-square object-contain' : 'h-72 sm:h-80 lg:h-[28rem] object-cover'"
             :loading="index < 3 ? 'eager' : 'lazy'"
           />
         </figure>

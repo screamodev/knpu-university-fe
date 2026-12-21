@@ -1,6 +1,8 @@
 export interface ArticleBodyImage {
   src: string
   alt: string
+  /** `class="carousel-fit"`: крупніші кадри по два в ряд, знімок показується цілком. */
+  fit?: boolean
 }
 
 export type ArticleHtmlSegment =
@@ -14,7 +16,7 @@ function extractImgAttrs(imgTag: string): ArticleBodyImage | null {
 
   const altMatch = imgTag.match(/\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
   const alt = altMatch?.[1] ?? altMatch?.[2] ?? ''
-  return { src, alt }
+  return /\bclass\s*=\s*["'][^"']*\bcarousel-fit\b/i.test(imgTag) ? { src, alt, fit: true } : { src, alt }
 }
 
 function extractImagesFromMatch(matchedHtml: string): ArticleBodyImage[] {

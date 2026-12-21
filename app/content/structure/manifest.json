@@ -1358,5 +1358,27 @@
       "address": "61166, м. Харків\nпров. Фанінський, 3-В\n(станція метро «Наукова»)",
       "email": "kaf-muzart@hnpu.edu.ua"
     }
+  },
+  "history-law-centre": {
+    "legacyUrl": "https://old.hnpu.edu.ua/uk/division/navchalno-metodychnyy-centr-fakultetu-istoriyi-i-prava",
+    "capturedAt": "2026-12-21",
+    "tabs": [
+      "home",
+      "announcements"
+    ],
+    "hideAnnouncements": true,
+    "hideNews": true,
+    "tabNav": [
+      "announcements"
+    ],
+    "contacts": {
+      "headLabel": "Керівник",
+      "headLabelEn": "Head",
+      "dean": "Місостов Тотраз Юрійович",
+      "position": "кандидат історичних наук, доцент, доцент кафедри всесвітньої історії",
+      "address": "61002, м. Харків, вул. Алчевських, 29, к. 316, історичний факультет",
+      "phone": "+38(057) 700-48-01",
+      "email": "kaf-world-history@hnpu.edu.ua"
+    }
   }
 }

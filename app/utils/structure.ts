@@ -267,6 +267,7 @@ export const STRUCTURE_FACULTIES: StructureUnit[] = [
       {
         name: 'Навчально-методичний центр факультету історії і права',
         nameEn: 'Educational and Methodological Centre of the Faculty of History and Law',
+        path: '/university/structure/history-law-centre',
       },
     ],
   },
@@ -625,6 +626,14 @@ export const STRUCTURE_DEPARTMENTS: StructureUnit[] = [
     kind: 'department',
     name: 'Корейський культурно-мистецький центр',
     nameEn: 'Korean Cultural and Arts Centre',
+    items: [],
+  },
+  // Навчально-методичний центр факультету історії і права (правки 21.12).
+  {
+    slug: 'history-law-centre',
+    kind: 'department',
+    name: 'Навчально-методичний центр факультету історії і права',
+    nameEn: 'Educational and Methodological Centre of the Faculty of History and Law',
     items: [],
   },
 ]

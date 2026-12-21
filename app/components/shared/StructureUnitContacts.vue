@@ -14,6 +14,8 @@ const { localized } = useLocalizedField()
 
 const headTitle = computed(() => {
   if (props.headLabel) return props.headLabel
+  const own = localized(props.contacts, 'headLabel')
+  if (own) return own
   if (props.kind === 'institute') return t('university.structure.unit.directorTitle')
   if (props.kind === 'department') return t('university.structure.unit.headTitle')
   if (props.kind === 'chair') return t('university.structure.unit.chairTitle')
@@ -74,6 +76,13 @@ const hasAny = computed(() =>
       <div class="text-[11px] font-semibold tracking-wider uppercase text-text-muted mb-1">
         {{ headTitle }}
       </div>
+      <img
+        v-if="contacts.photo"
+        :src="contacts.photo"
+        :alt="dean"
+        loading="lazy"
+        class="block w-40 max-w-full rounded-12 my-2"
+      >
       <a
         v-if="contacts.deanUrl"
         :href="contacts.deanUrl"

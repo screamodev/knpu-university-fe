@@ -360,7 +360,11 @@ export const STRUCTURE_FACULTIES: StructureUnit[] = [
       { name: 'Кафедра образотворчого мистецтва', nameEn: 'Department of Fine Arts' },
     ],
     associations: [
-      { name: 'Корейський культурно-мистецький центр', nameEn: 'Korean Cultural and Arts Centre' },
+      {
+        name: 'Корейський культурно-мистецький центр',
+        nameEn: 'Korean Cultural and Arts Centre',
+        path: '/university/structure/korean-centre',
+      },
     ],
   },
   {
@@ -613,6 +617,14 @@ export const STRUCTURE_DEPARTMENTS: StructureUnit[] = [
     kind: 'department',
     name: 'Регіональний центр польської мови, культури і науки',
     nameEn: 'Regional Centre of Polish Language, Culture and Science',
+    items: [],
+  },
+  // Корейський культурно-мистецький центр факультету мистецтв (правки 21.12).
+  {
+    slug: 'korean-centre',
+    kind: 'department',
+    name: 'Корейський культурно-мистецький центр',
+    nameEn: 'Korean Cultural and Arts Centre',
     items: [],
   },
 ]
@@ -1230,6 +1242,11 @@ export const STRUCTURE_ASSOCIATIONS: StructureGroup[] = [
       {
         name: 'Регіональний центр японської культури і освіти',
         nameEn: 'Regional Centre of Japanese Culture and Education',
+      },
+      {
+        name: 'Корейський культурно-мистецький центр',
+        nameEn: 'Korean Cultural and Arts Centre',
+        path: '/university/structure/korean-centre',
       },
       {
         name: 'Науково-дослідна лабораторія моніторингу та охорони довкілля',

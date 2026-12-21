@@ -1340,5 +1340,23 @@
     "hideAnnouncements": true,
     "hideNews": true,
     "tabNav": []
+  },
+  "korean-centre": {
+    "legacyUrl": "https://old.hnpu.edu.ua/uk/division/koreyskyy-kulturno-mysteckyy-centr",
+    "capturedAt": "2026-12-21",
+    "tabs": [
+      "home"
+    ],
+    "hideAnnouncements": true,
+    "hideNews": true,
+    "tabNav": [],
+    "contacts": {
+      "headLabel": "Директор Центру",
+      "headLabelEn": "Director of the Centre",
+      "dean": "Кім Олександр Олексійович",
+      "photo": "/images/static/korean-centre-director-kim.jpg",
+      "address": "61166, м. Харків\nпров. Фанінський, 3-В\n(станція метро «Наукова»)",
+      "email": "kaf-muzart@hnpu.edu.ua"
+    }
   }
 }

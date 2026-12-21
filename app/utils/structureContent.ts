@@ -81,6 +81,11 @@ export interface StructureUnitContactPerson {
 }
 
 export interface StructureUnitContacts {
+  /** Свій підпис над ПІБ керівника («Директор Центру»), коли стандартний за `kind` не підходить. */
+  headLabel?: string
+  headLabelEn?: string
+  /** Портрет керівника — шлях з `public/`. */
+  photo?: string
   dean?: string
   deanEn?: string
   /** Personal page of the dean, usually a Google Site. */

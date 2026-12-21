@@ -32,7 +32,7 @@ export const SCIENCE_UNITS: ScienceUnit[] = [
   { name: 'Регіональний центр польської мови, культури і науки', nameEn: 'Regional Centre of Polish Language, Culture and Science', url: `${OLD}regionalnyy-centr-polskoyi-movy-kultury-i-nauky` },
   { name: 'Турецький культурний центр', nameEn: 'Turkish Cultural Centre', url: `${OLD}tureckyy-kulturnyy-centr` },
   { name: 'Регіональний центр японської культури і освіти', nameEn: 'Regional Centre of Japanese Culture and Education', url: `${OLD}regionalnyy-centr-yaponskoyi-kultury-i-osvity` },
-  { name: 'Корейський культурно-мистецький центр', nameEn: 'Korean Cultural and Arts Centre', url: `${OLD}koreyskyy-kulturno-mysteckyy-centr` },
+  { name: 'Корейський культурно-мистецький центр', nameEn: 'Korean Cultural and Arts Centre', path: '/university/structure/korean-centre' },
   { name: 'Центр інклюзивної освіти', nameEn: 'Centre for Inclusive Education', url: `${OLD}navchalno-metodychnyy-inklyuzyvnyy-centr` },
   { name: 'Науково-консультаційний центр читання та дитячої книги', nameEn: 'Research and Advisory Centre for Reading and Children’s Books', url: `${POCHATKOVE}%D0%BD%D0%B0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE-%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D1%96%D0%B9%D0%BD%D0%B8%D0%B9-%D1%86%D0%B5%D0%BD%D1%82%D1%80-%D1%87%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F-%D1%82%D0%B0-%D0%B4%D0%B8%D1%82%D1%8F%D1%87%D0%BE%D1%97-%D0%BA%D0%BD%D0%B8%D0%B3%D0%B8` },
   { name: 'Навчально-методичний центр факультету історії і права', nameEn: 'Educational and Methodological Centre of the Faculty of History and Law', url: `${OLD}navchalno-metodychnyy-centr-fakultetu-istoriyi-i-prava-skovoroda-associations` },
